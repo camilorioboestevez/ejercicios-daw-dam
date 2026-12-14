@@ -32,6 +32,7 @@ El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/d
 | Módulo | Ejercicios | Versión web |
 | --- | --- | --- |
 | Programación | [Java con solución](dam/ejerciciosprogjava.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciosprogjava.php) |
+| Sistemas informáticos | [Binario, subredes y Linux](dam/ejerciciossi.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciossi.php) |
 | Lenguajes de marcas | [XML, DTD, XSD, XPath y XSLT](dam/ejercicioslmxml.md) (archivos en [`dam/lm`](dam/lm)) | [dam.easycode.es](https://dam.easycode.es/ejercicioslmxml.php) |
 | Bases de datos | [SQL con solución](dam/ejerciciosbdsql.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciosbdsql.php) |
 | Bases de datos | [SQL avanzado: vistas, procedimientos y triggers](dam/ejerciciosbdavanzado.md) (script en [`dam/bd`](dam/bd)) | [dam.easycode.es](https://dam.easycode.es/ejerciciosbdavanzado.php) |
