@@ -1,60 +1,45 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 20</title>
-<script>
-// JavaScript Document
+<title>Mezclar dos arrays ordenados</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-function aleatorio(min=1,max=100){
-	var aleat = Math.round((Math.random() * (max-min))+min);
-	return aleat;
-}
-</script>
+</style>
 </head>
-
 <body>
-
+<h1>Mezcla ordenada</h1>
+<div id="resultado" class="resultado"></div>
 <script>
-	/*20) Crea dos arrays de 10 elementos y rellénalo con valores aleatorios. Luego ordena los dos arrays. Realiza
-un script que cree un tercer array de 20 elementos con los elementos de los dos arrays anteriores y ordenados
-(hay que ir creándolo a medida que se lean los arrays, no vale ordenarlo al final de todo)*/
-	
-	//DECLARAMOS LOS DOS ARRAYS DE 10 ELEMENTOS
-	var array1 = new Array(10);
-	var array2 = new Array(10);
-	var array3 = new Array();
-	
-	//LOS LLENAMOS CON NÚMEROS ALEATORIOS DEL 1 AL 100
-	for(var i=0; i<10; i++){
-		array1[i] = aleatorio();
-		array2[i] = aleatorio();
-	}
-	
-	//ORDENAMOS LOS DOS ARRAYS
-	array1.sort(function(a,b){return a-b});
-	array2.sort(function(a,b){return a-b});
-	
-	//BUCLE PARA UNIR LOS DOS ARRAYS EN EL TERCER ARRAY
-	for(i=0;i<array1.length; i++){
-		
-		//REVISAR ALGORITMO DE ORDENACIÓN
-		if(array1[i] > array2[i]){
-			array3.push(array2[i]);
-			array3.push(array1[i]);
-		}
-		else{
-			array3.push(array1[i]);
-			array3.push(array2[i]);
-		}
-	}
-	
-	//IMPRIMIMOS EL TERCER ARRAY
-	for(i=0;i<array3.length; i++){
-		document.write(array3[i]+"<br>");
-	}
-	
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
 
-	</script>
+const aleatorio = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const a = Array.from({ length: 10 }, () => aleatorio(1, 100)).sort((x, y) => x - y);
+const b = Array.from({ length: 10 }, () => aleatorio(1, 100)).sort((x, y) => x - y);
+
+// Dos índices, uno por array: en cada paso copiamos el menor de los dos elementos actuales
+const mezcla = [];
+let i = 0, j = 0;
+while (i < a.length && j < b.length) {
+  if (a[i] <= b[j]) mezcla.push(a[i++]);
+  else mezcla.push(b[j++]);
+}
+// Lo que quede en uno de los dos ya está ordenado
+while (i < a.length) mezcla.push(a[i++]);
+while (j < b.length) mezcla.push(b[j++]);
+
+mostrar('A: ' + a.join(', '));
+mostrar('B: ' + b.join(', '));
+mostrar('Mezcla: ' + mezcla.join(', '));
+</script>
 </body>
 </html>

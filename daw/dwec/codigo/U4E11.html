@@ -1,33 +1,40 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 11</title>
-	<script>
-// JavaScript Document
+<title>Número aleatorio entre dos valores</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-function aleatorio(min=1,max=100){
-	var aleat = Math.round((Math.random() * (max-min))+min);
-	return aleat;
-}
-</script>
+</style>
 </head>
-<!--11) Crea una función que genere número entero aleatorio entre min y max, que serán pasados como
-parámetros. Por defecto min = 1 y max = 100. Podrás utilizar esta función en los siguientes ejercicios...-->
-
-	<script>
-
-		var minimo = Number(prompt("Introduce el mínimo"));
-		var maximo = Number(prompt("Introduce el maximo"));
-		
-		var resultado = aleatorio(minimo,maximo);
-		//var resultado = aleatorio(minimo);
-		//var resultado = aleatorio();
-			
-		document.write(resultado);
-		
-	</script>
-
 <body>
+<h1>Aleatorios</h1><button id='otra'>Generar otra vez</button>
+<div id="resultado" class="resultado"></div>
+<script>
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+
+function aleatorio(min = 1, max = 100) {
+  // Math.random() da un valor en [0, 1); lo escalamos al rango y redondeamos hacia abajo
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function demo() {
+  document.getElementById('resultado').textContent = '';
+  mostrar('aleatorio()      → ' + aleatorio());
+  mostrar('aleatorio(1, 6)  → ' + aleatorio(1, 6) + '  (un dado)');
+  mostrar('aleatorio(-5, 5) → ' + aleatorio(-5, 5));
+}
+demo();
+document.getElementById('otra').addEventListener('click', demo);
+</script>
 </body>
 </html>

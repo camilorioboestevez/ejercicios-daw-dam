@@ -1,68 +1,55 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 19</title>
-<script>
-// JavaScript Document
+<title>Repartir alumnos al azar</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-//FUNCIÓN QUE CREA UNA TABLA CON LOS NOMBRES ALEATORIOS
-function crearTabla(filas, columnas) {
-	var numero = 0;
-	var temp = "";
-	temp = "<table border>";
-	//BUCLE PARA RECORRER EL ARRAY BIDIMENSIONAL
-	for (var i = 0; i < filas; i++) {
-		temp += "<tr>";
-		for (var j = 0; j < columnas; j++) {
-			//GENERAMOS UN ALEATORIO ENTRE 0 Y EL TAMAÑO DEL ARRAY DE NOMBRES
-			numero = Math.floor(Math.random() * arrainom.length); //random de la longitud del array
-			//GUARDAMOS EL VALOR DE ESA POSICIÓN EN EL ARRAY DE NOMBRES
-			temp += "<td>" + arrainom[numero] + "</td>";
-			//BORRAMOS ESA POSICIÓN PARA QUE NO VUELVA A SALIR. EL TAMAÑO DEL ARRAY DISMINUYE EN 1
-			arrainom.splice(numero, 1);
-		}
-		temp += "</tr>";
-	}
-	temp += "</table>";
-	return temp;
-}
-</script>
+</style>
 </head>
-
 <body>
+<h1>Distribución de la clase</h1><button id='repartir'>Repartir de nuevo</button><div id='zona'></div>
+<div id="resultado" class="resultado"></div>
 <script>
-		/*19) Necesitamos distribuir un array de 50 alumnos, cuyos nombres están ordenados alfabéticamente, de
-forma aleatoria en 10 filas y 5 columnas. Realiza un script que cargue un array con 50 nombres, los ordene
-de forma alfabética y luego los distribuya de forma aleatoria con respecto al nombre entre las 10 filas y 5
-columnas.*/
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
 
-//DECLARACIÓN DEL STRING CON LOS 50 NOMBRES
-var nombres = "Xilenia,Justa,Lucía,Paula,Cristina,Fara,Marta,Sara,Elena,Laura,Santiago,Jose,Manuel,Juan,David,Javier,Carlos,Daniel,Miguel,Pedro,Rania,Camila,Valentina,Isabella,Valeria,Daniela,Mariana,Piluca,Victoria,Gabriela,Ximena,Andrea,Natalia,Mía,Martina,Layla,Samantha,María,Carmela,Nicole,Alejandra,Paulina,Emily,Sandra,Fernanda,Luciana,Sofía,Melanie,Regina,Catalina";
+const nombres = ('Abril Adrián Aitana Alba Alejandro Álex Alma Álvaro Ana Ángel Bruno Carla Carlos Claudia ' +
+  'Daniel David Diego Elena Emma Eric Gabriel Hugo Iker Inés Irene Iván Jaime Javier Jorge Julia Laura Leo ' +
+  'Lucas Lucía Manuel Marco Marta Mateo Martín Nora Olivia Pablo Paula Rubén Sara Sofía Thiago Valeria Vega Zoe').split(' ');
 
-		//CONVERTIMOS EL STRING EN UN ARRAY
-		var arrainom = nombres.split(",");
-		
-		//ORDENAMOS EL ARRAY
-		arrainom.sort();
-		
-		var filas = 10;
-		var columnas = 5;
-		
-	//LLAMADA A LA FUNCIÓN CREARTABLA
-	
-	var resultado = crearTabla(filas,columnas);
-	
-	document.write(resultado);
-	
-	
-		
-		
-		
-	
-	
-		
-		
-	</script>
+nombres.sort((a, b) => a.localeCompare(b, 'es'));   // orden alfabético con acentos
+mostrar('Orden alfabético: ' + nombres.join(', '));
+
+// Mezcla de Fisher-Yates: intercambia cada posición con otra al azar
+function mezclar(lista) {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+
+function repartir() {
+  const mezcla = mezclar(nombres);
+  const tabla = document.createElement('table');
+  for (let f = 0; f < 10; f++) {
+    const fila = tabla.insertRow();
+    for (let c = 0; c < 5; c++) fila.insertCell().textContent = mezcla[f * 5 + c];
+  }
+  document.getElementById('zona').replaceChildren(tabla);
+}
+repartir();
+document.getElementById('repartir').addEventListener('click', repartir);
+</script>
 </body>
 </html>

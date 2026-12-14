@@ -1,107 +1,45 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 12</title>
-<script>
-// JavaScript Document
+<title>Formatear una fecha</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-function devuelvefecha(fecha,formato=1){
-	var resultado = "";
-	var dianum = fecha.getDay();
-	var dialetras;
-	switch(dianum){
-		case 0:
-			dialetras = "Domingo";
-			break;
-		case 1:
-			dialetras = "Lunes";
-			break;
-		case 2:
-			dialetras = "Martes";
-			break;
-		case 3:
-			dialetras = "Miércoles";
-			break;
-		case 4:
-			dialetras = "Jueves";
-			break;
-		case 5:
-			dialetras = "Viernes";
-			break;
-		case 6:
-			dialetras = "Sábado";
-	}
-	
-	var mesnum = fecha.getMonth();
-	var mesletras;
-	switch(mesnum){
-		case 0:
-			mesletras = "Enero";
-			break;
-		case 1:
-			mesletras = "Febrero";
-			break;
-		case 2:
-			mesletras = "Marzo";
-			break;
-		case 3:
-			mesletras = "Abril";
-			break;
-		case 4:
-			mesletras = "Mayo";
-			break;
-		case 5:
-			mesletras = "Junio";
-			break;
-		case 6:
-			mesletras = "Julio";
-			break;
-		case 7:
-			mesletras = "Agosto";
-			break;
-		case 8:
-			mesletras = "Septiembre";
-			break;
-		case 9:
-			mesletras = "Octubre";
-			break;
-		case 10:
-			mesletras = "Noviembre";
-			break;
-		case 11:
-			mesletras = "Diciembre";
-			
-	}
-	
-	if(formato == 2){
-		resultado = (fecha.getDate()+" / "+(fecha.getMonth()+1)+" / "+fecha.getFullYear()+" "+fecha.getHours()+":"+fecha.getMinutes()+" h");
-	}
-	else{
-		resultado = (dialetras+" "+fecha.getDate()+" de "+mesletras+" de "+fecha.getFullYear());
-	}
-	
-	return resultado;
-}
-</script>
+</style>
 </head>
-<!--12) Crea una función que reciba un objeto tipo Date y un parámetro y devuelva un string con la fecha en un
-formato u otro dependiendo del segundo parámetro. Si no se indica segundo parámetro devolverá el primer
-formato de fecha.
-Ejemplo de formato 1 : Martes, 12 de Abril de 2015
-Ejemplo de formato 2 : 12 / 04 / 2015 18:14 h.-->
-
-	<script>
-
-		var fecha = new Date();
-		var elige = Number(prompt("Formato 1 o 2"));
-		
-		var resultado = devuelvefecha(fecha,elige);
-	
-		document.write(resultado);
-		
-	</script>
-
 <body>
+<h1>Fechas</h1>
+<div id="resultado" class="resultado"></div>
+<script>
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+               'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const dos = n => String(n).padStart(2, '0');
+
+function formatearFecha(fecha, formato = 1) {
+  if (formato === 2) {
+    return dos(fecha.getDate()) + '/' + dos(fecha.getMonth() + 1) + '/' + fecha.getFullYear() +
+           ' ' + dos(fecha.getHours()) + ':' + dos(fecha.getMinutes()) + ' h';
+  }
+  return DIAS[fecha.getDay()] + ', ' + fecha.getDate() + ' de ' + MESES[fecha.getMonth()] +
+         ' de ' + fecha.getFullYear();
+}
+
+const ahora = new Date();
+mostrar('Formato 1: ' + formatearFecha(ahora));
+mostrar('Formato 2: ' + formatearFecha(ahora, 2));
+mostrar('Otra fecha: ' + formatearFecha(new Date(2015, 3, 12, 18, 14)));
+</script>
 </body>
 </html>

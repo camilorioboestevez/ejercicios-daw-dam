@@ -6,163 +6,191 @@ Ejercicios resueltos de funciones (parámetros, valores por defecto y `arguments
 
 
 
-### 1. Realiza un bucle que pida un número hasta que el usuario pulse Cancelar. Comprueba que sea un número, asígnalo a una variable entera y después a una decimal, y muestra el resultado.
+### 1. Pide números en bucle hasta que el usuario pulse Cancelar. Comprueba que cada valor es un número y muestra su parte entera y su valor decimal.
 
 #### Código:
 
 
     <!DOCTYPE html>
     <html lang="es">
-
     <head>
-        <title>1</title>
-        <meta charset="utf-8" />
-        <script>
-    var tipoInt;
-    var tipoFloat;
-    do{
-    var numero = Number(prompt("Introduce un número"));
-    tipoInt = parseInt(numero);
-    tipoFloat = parseFloat(numero);
-    document.write("Número Int: "+tipoInt+"<br>");
-    document.write("Número Float: "+tipoFloat+"<br>");
-    }while(confirm("¿Quieres continuar?"));
-    </script>
+    <meta charset="utf-8">
+    <title>Pedir números hasta cancelar</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
     </head>
-
-    <body font-family="arial" font-size="14px">
-        <!--1) Realiza un bucle pidiendo un número hasta que el usuario pulse cancelar. Controla que sea un número y
-    asignalo a una variable entera y luego a una de tipo float. Muestra el resultado. -->
-    </body>
-
-    </html>
-
-
-
-
-
-### 2. Crea una función que escriba la palabra «CAPITULO» dentro de una etiqueta \<h1\>.
-
-#### Código:
-
-
-    <!DOCTYPE html>
-    <html lang="es">
-
-    <head>
-        <title>2</title>
-        <meta charset="utf-8" />
-        <script>
-    function acheuno(texto){
-        document.write("<h1>"+texto+"</h1>");
+    <body>
+    <h1>Pedir números</h1><button id='empezar'>Empezar</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
     }
-    </script>
-    </head>
 
-    <body font-family="arial" font-size="14px">
-        <!--2) Crea una función que escriba la palabra “CAPITULO” con el atributo <h1>. -->
-
-        <script>
-            acheuno("CAPITULO");
-        </script>
-
-    </body>
-    </html>
-
-
-
-
-
-### 3. Crea una función que devuelva el número PI con dos decimales. Usa la constante `Math.PI` de JavaScript.
-
-#### Código:
-
-
-    <!DOCTYPE html>
-    <html lang="es">
-
-    <head>
-        <title>3</title>
-        <meta charset="utf-8" />
-        <script>
-    function devuelvePi(){
-        var devolver = (Math.PI).toFixed(2);
-        return devolver;
-    }
-    </script>
-    </head>
-
-    <body font-family="arial" font-size="14px">
-        <!--3) Crea una función que devuelva el número PI con dos decimales. Utiliza la variable PI que ya existe en
-    javascript. -->
-
-        <script>
-
-            document.write(devuelvePi());
-
-        </script>
-
-    </body>
-    </html>
-
-
-
-
-
-### 4. Crea una función que reciba un número de DNI y devuelva su letra. Si el DNI tiene algún error, devolverá una cadena vacía.
-
-#### Código:
-
-
-    <!DOCTYPE html>
-    <html lang="es">
-
-    <head>
-        <title>4</title>
-        <meta charset="utf-8" />
-        <script>
-    function letradni(numero){
-        var letras = "TRWAGMYFPDXBNJZSQVHLCKE";
-        var letra = "";
-        var car = "";
-        //SI EL NÚMERO TIENE 8 CIFRAS
-        if((numero > 9999999) && (numero < 100000000)){
-            var indice = numero % 23;
-            
-            //COPIA EL CARACTER QUE ESTÁ EN LA POSICIÓN INDICE
-            letra = letras.charAt(indice);
-        
+    document.getElementById('empezar').addEventListener('click', () => {
+      let entrada = prompt('Escribe un número (Cancelar para terminar)');
+      while (entrada !== null) {           // prompt devuelve null al pulsar Cancelar
+        const numero = Number(entrada.replace(',', '.'));
+        if (entrada.trim() === '' || Number.isNaN(numero)) {
+          mostrar('"' + entrada + '" no es un número');
+        } else {
+          mostrar(entrada + ' → entero: ' + Math.trunc(numero) + ', decimal: ' + parseFloat(numero));
         }
-        else{
-            letra = 0;
-        }
-        
-        return letra;
-    }
+        entrada = prompt('Otro número (Cancelar para terminar)');
+      }
+      mostrar('Fin.');
+    });
     </script>
-    </head>
-
-    <body font-family="arial" font-size="14px">
-        <!--4) Crea una función que reciba un parámetro, un dni, y devuelva la letra del mismo. Si el dni pasado tiene
-    algún error devolverá “”. -->
-
-        <script>
-
-            var numero = Number(prompt("Introduce el número del dni"));
-
-            var letra = letradni(numero);
-
-            if(letra != 0){
-                document.write("La letra es "+letra);
-            }
-            else{
-                document.write("Número erróneo");
-            }
-            
-        </script>
-
     </body>
+    </html>
 
+
+
+
+
+### 2. Crea una función que reciba un texto y lo escriba en la página como un encabezado \<h1\>.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Escribir un encabezado</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function escribirTitulo(texto) {
+      const h1 = document.createElement('h1');
+      h1.textContent = texto;
+      document.getElementById('zona').append(h1);
+    }
+
+    escribirTitulo('CAPÍTULO');
+    mostrar('Se ha añadido un <h1> con el texto "CAPÍTULO".');
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 3. Crea una función que devuelva el número π con dos decimales, usando la constante `Math.PI`.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Pi con dos decimales</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Número π</h1>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function piConDosDecimales() {
+      // toFixed devuelve un texto; Number lo convierte otra vez en número
+      return Number(Math.PI.toFixed(2));
+    }
+
+    mostrar('Math.PI = ' + Math.PI);
+    mostrar('Con dos decimales: ' + piConDosDecimales());
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 4. Crea una función que reciba el número de un DNI y devuelva su letra, o una cadena vacía si el número no es válido.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Letra del DNI</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Letra del DNI</h1>
+    <label>Número <input id="dni" inputmode="numeric" maxlength="8" value="12345678"></label>
+    <button id="calcular">Calcular</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function letraDni(numero) {
+      const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
+      const n = Number(numero);
+      // Debe ser un entero entre 0 y 99.999.999
+      if (!Number.isInteger(n) || n < 0 || n > 99999999 || String(numero).trim() === '') return '';
+      return letras[n % 23];        // el resto de dividir entre 23 da la posición de la letra
+    }
+
+    document.getElementById('calcular').addEventListener('click', () => {
+      const valor = document.getElementById('dni').value;
+      const letra = letraDni(valor);
+      mostrar(letra ? valor + '-' + letra : '"' + valor + '" no es un número de DNI válido');
+    });
+    </script>
+    </body>
     </html>
 
 **Cómo se calcula la letra:** se divide el número entre 23 y el resto indica la posición en la cadena «TRWAGMYFPDXBNJZSQVHLCKE».
@@ -171,1309 +199,955 @@ Ejercicios resueltos de funciones (parámetros, valores por defecto y `arguments
 
 
 
-### 5. Crea una función que reciba un precio y lo devuelva con el IVA del 21 % incluido, con 2 decimales.
+### 5. Crea una función que reciba un precio y lo devuelva con el 21 % de IVA, redondeado a dos decimales.
 
 #### Código:
 
 
     <!DOCTYPE html>
     <html lang="es">
-
-    <head>
-        <title>5</title>
-        <meta charset="utf-8" />
-        <script>
-    function masiva(precio){
-        var salida = (precio + precio*21/100);
-        salida = salida.toFixed(2);
-        return salida;
-    }
-    </script>
-    </head>
-
-    <body font-family="arial" font-size="14px">
-        <!--5) Crea una función que reciba un parámetro, un precio, y devuelva el precio con iva incluido, suponiendo
-    que el iva es 21%. Deberá devolver el resultado con 2 decimales.. -->
-
-        <script>
-
-            
-    var precio = Number(prompt("Introduce un precio"));
-
-    var resultado = masiva(precio);
-            
-    document.write("Precio Sin Iva: "+precio);
-
-    document.write("<br>Precio Más Iva: "+resultado);
-
-        </script>
-
-
-    </body>
-
-    </html>
-
-
-
-
-
-### 6. Crea una función que reciba dos parámetros, precio e IVA, y devuelva el precio con ese IVA, con 2 decimales.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
     <head>
     <meta charset="utf-8">
-    <title>Ejercicio 6</title>
-    <script>
-    function masiva(precio,iva){
-        var salida = (precio + precio*iva/100);
-        salida = salida.toFixed(2);
-        return salida;
-    }
-    </script>
-    </head>
-    <!--6) Crea una función que reciba dos parámetros, precio e iva, y devuelva el precio con el iva indicado. Deberá
-    devolver el resultado con 2 decimales.-->
+    <title>Precio con IVA del 21 %</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
 
-        <script>
-
-            var precio = Number(prompt("Introduce el precio"));
-            var iva = 21;
-            
-            var resultado = masiva(precio,iva);
-
-            document.write("Precio Sin Iva: "+precio);
-
-            document.write("<br>Precio Más Iva: "+resultado);
-
-        </script>
-
-    <body>
-    </body>
-    </html>
-
-
-
-
-
-### 7. Modifica la función anterior para que, si no se envía el segundo parámetro, el IVA por defecto sea del 10 %.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 7</title>
-    <script>
-    // JavaScript Documentfunction masiva(precio,iva){
-
-
-    function masiva(precio,iva){
-        if(iva==undefined){  //tambien con (typeof iva == 'undefined');
-            iva = 10;   
-        }
-        
-        // Otra forma sería                     iva = iva || 1.10;
-        
-        var salida = (precio + precio*iva/100);
-        
-        salida = salida.toFixed(2);
-        return salida;
-        
-    }
-    /*TAMBIÉN SE PUEDE HACER ASI
-
-    function masiva(precio,iva='1.10'){
-        var salida = (precio*iva);
-        salida = salida.toFixed(2);
-        return salida;
-        
-    }
-    */
-    </script>
-    </head>
-    <!--7) Modifica la función anterior de forma que si no se envía el segundo parámetro a la misma, el valor por
-    defecto del iva sea del 10%.-->
-
-        <script>
-
-            var precio = Number(prompt("Introduce el precio"));
-            var iva = Number(prompt("Introduce el iva"));
-            
-            if(iva > 0){
-                var resultado = masiva(precio,iva);
-            }
-            else{
-                var resultado = masiva(precio);
-            }
-            
-            document.write("Precio Sin Iva: "+precio);
-
-            document.write("<br>Precio Más Iva: "+resultado);
-
-        </script>
-
-    <body>
-    </body>
-    </html>
-
-
-
-
-
-### 8. Crea una función que reciba una cadena y la devuelva al revés.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 8</title>
-    <script>
-    // JavaScript Documentfunction masiva(precio,iva){
-
-
-    function voltear(cadena){
-        var car = "";
-        var salida = "";
-        for(var i=0;i<cadena.length;i++){
-            car = cadena.charAt(i);
-            salida = car+salida;
-        }
-        return salida;
-        
-    }
-    </script>
-    </head>
-    <!--8) Crea una función que reciba como parámetro una cadena y devuelva la misma cadena al revés.-->
-
-        <script>
-
-            var cadena = prompt("Intruduce un texto");
-            
-            var cadenareves = voltear(cadena);
-                
-            document.write("Cadana original: "+cadena+"<br>");
-            document.write("Cadena al revés: "+cadenareves);
-            
-        </script>
-
-    <body>
-    </body>
-    </html>
-
-
-
-
-
-### 9. Crea una función que reciba una cadena que puede contener paréntesis y devuelva el texto que hay entre ellos. Si no hay paréntesis, devolverá una cadena vacía.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 9</title>
-    <script>
-    // JavaScript Document
-    function parentesis(cadena){
-        var salida="";
-        var car="";
-        var concat = false;
-        
-        for(var i=0;i<cadena.length;i++){
-            
-            car = cadena.charAt(i);
-            
-            if(car == ")"){
-                concat = false;
-            }
-            
-            if(concat){
-                salida = salida + car;
-            }
-            
-            if(car == "("){
-                concat = true;
-            }
-        }
-        return salida;
-    }
-    </script>
-    </head>
-    <!--9) Crea una función que reciba como parámetro una cadena, que puede contener paréntesis, y devuelva el
-    texto que se encuentra entre los paréntesis (). Si no existen paréntesis devolverá “”..-->
-
-        <script>
-
-                var cadena = prompt("Intruduce un texto con algo entre paréntesis");
-            
-                var resultado = parentesis(cadena);
-                
-                document.write(resultado);
-            
-        </script>
-
-    <body>
-    </body>
-    </html>
-
-
-
-
-
-### 10. Crea una función que reciba una cadena y un número. Si el número es 1, devolverá lo que hay entre paréntesis; si es 2, lo que hay entre los signos \< y \>. Si no se indica el número, buscará entre paréntesis.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 10</title>
-    <script>
-    // JavaScript Document
-    function parentesis(cadena, numero = 1) {
-        var salida = "";
-        var car = "";
-        var concat = false;
-        if (numero == 1) {
-
-            for (var i = 0; i < cadena.length; i++) {
-
-                car = cadena.charAt(i);
-
-                if (car == ")") {
-                    concat = false;
-                }
-
-                if (concat) {
-                    salida = salida + car;
-                }
-
-                if (car == "(") {
-                    concat = true;
-                }
-            }
-        } else if (numero == 2) {
-            for (var i = 0; i < cadena.length; i++) {
-
-                car = cadena.charAt(i);
-
-                if (car == ">") {
-                    concat = false;
-                }
-
-                if (concat) {
-                    salida = salida + car;
-                }
-
-                if (car == "<") {
-                    concat = true;
-                }
-            }
-        }
-        return salida;
-    }
-    </script>
-    </head>
-    <!--10) Crea una función que reciba como parámetros una cadena y un número. Si el número es 1, devolverá la
-    parte de la cadena que se encuentra entre paréntesis. Si el número es un 2, devolverá la parte de la cadena
-    que se encuentra entre los signos < y >. Por defecto, si no se introduce el segundo parámetro, deberá buscar
-    lo que se encuentre entre paréntesis..-->
-
-        <script>
-
-                var cadena = prompt("Intruduce un texto con algo entre paréntesis y algo entre < >");
-                var num = Number(prompt("Introduce 1 o 2"));
-            
-                var resultado = parentesis(cadena,num);
-                
-                document.write(resultado);
-            
-        </script>
-
-    <body>
-    </body>
-    </html>
-
-
-
-
-
-### 11. Crea una función que genere un número entero aleatorio entre un mínimo y un máximo recibidos como parámetros. Por defecto, entre 1 y 100.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 11</title>
-        <script>
-    // JavaScript Document
-
-    function aleatorio(min=1,max=100){
-        var aleat = Math.round((Math.random() * (max-min))+min);
-        return aleat;
-    }
-    </script>
-    </head>
-    <!--11) Crea una función que genere número entero aleatorio entre min y max, que serán pasados como
-    parámetros. Por defecto min = 1 y max = 100. Podrás utilizar esta función en los siguientes ejercicios...-->
-
-        <script>
-
-            var minimo = Number(prompt("Introduce el mínimo"));
-            var maximo = Number(prompt("Introduce el maximo"));
-            
-            var resultado = aleatorio(minimo,maximo);
-            //var resultado = aleatorio(minimo);
-            //var resultado = aleatorio();
-                
-            document.write(resultado);
-            
-        </script>
-
-    <body>
-    </body>
-    </html>
-
-
-
-
-
-### 12. Crea una función que reciba un objeto `Date` y un número de formato, y devuelva la fecha como texto: formato 1, «Martes, 12 de abril de 2015»; formato 2, «12 / 04 / 2015 18:14 h». Si no se indica formato, usará el 1.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 12</title>
-    <script>
-    // JavaScript Document
-
-    function devuelvefecha(fecha,formato=1){
-        var resultado = "";
-        var dianum = fecha.getDay();
-        var dialetras;
-        switch(dianum){
-            case 0:
-                dialetras = "Domingo";
-                break;
-            case 1:
-                dialetras = "Lunes";
-                break;
-            case 2:
-                dialetras = "Martes";
-                break;
-            case 3:
-                dialetras = "Miércoles";
-                break;
-            case 4:
-                dialetras = "Jueves";
-                break;
-            case 5:
-                dialetras = "Viernes";
-                break;
-            case 6:
-                dialetras = "Sábado";
-        }
-        
-        var mesnum = fecha.getMonth();
-        var mesletras;
-        switch(mesnum){
-            case 0:
-                mesletras = "Enero";
-                break;
-            case 1:
-                mesletras = "Febrero";
-                break;
-            case 2:
-                mesletras = "Marzo";
-                break;
-            case 3:
-                mesletras = "Abril";
-                break;
-            case 4:
-                mesletras = "Mayo";
-                break;
-            case 5:
-                mesletras = "Junio";
-                break;
-            case 6:
-                mesletras = "Julio";
-                break;
-            case 7:
-                mesletras = "Agosto";
-                break;
-            case 8:
-                mesletras = "Septiembre";
-                break;
-            case 9:
-                mesletras = "Octubre";
-                break;
-            case 10:
-                mesletras = "Noviembre";
-                break;
-            case 11:
-                mesletras = "Diciembre";
-                
-        }
-        
-        if(formato == 2){
-            resultado = (fecha.getDate()+" / "+(fecha.getMonth()+1)+" / "+fecha.getFullYear()+" "+fecha.getHours()+":"+fecha.getMinutes()+" h");
-        }
-        else{
-            resultado = (dialetras+" "+fecha.getDate()+" de "+mesletras+" de "+fecha.getFullYear());
-        }
-        
-        return resultado;
-    }
-    </script>
-    </head>
-    <!--12) Crea una función que reciba un objeto tipo Date y un parámetro y devuelva un string con la fecha en un
-    formato u otro dependiendo del segundo parámetro. Si no se indica segundo parámetro devolverá el primer
-    formato de fecha.
-    Ejemplo de formato 1 : Martes, 12 de Abril de 2015
-    Ejemplo de formato 2 : 12 / 04 / 2015 18:14 h.-->
-
-        <script>
-
-            var fecha = new Date();
-            var elige = Number(prompt("Formato 1 o 2"));
-            
-            var resultado = devuelvefecha(fecha,elige);
-        
-            document.write(resultado);
-            
-        </script>
-
-    <body>
-    </body>
-    </html>
-
-
-
-
-
-### 13. Genera 100 números enteros aleatorios, sin repetir, entre 1 y 1000 y guárdalos en un array. Después ordénalos y muéstralos para comprobar que no hay repetidos.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 13</title>
-    <script>
-    // JavaScript Document
-
-    function aleatorio(min=1,max=100){
-        max += 1;
-        var aleat = Math.floor((Math.random() * (max-min))+min);
-        return aleat;
-    }
-    </script>
-    </head>
-
-    <body>
-    <!--13) Genera 100 números enteros aleatorios no repetidos entre 1 y 1000 y guardarlos en array. Luego
-    ordenalos y listalos para comprobar si están repetidos.--> 
-
-        <script>
-            
-            var arraynum = new Array();
-            var temp = 0;
-            var copia = true;
-            var j = 0;
-            
-            for(var i=0; i<100; i++){
-                do{
-                    j = 0;
-                    copia = true;
-                    temp = aleatorio(1,1000);
-                    for(j=0; j<arraynum.length; j++){
-                        if(temp == arraynum[j]){
-                            copia = false;
-                        }
-                    }
-                }while(copia == false); 
-                arraynum[i] = temp;
-            }
-            arraynum.sort(function(a,b){return a-b});
-            var cont = 0;
-            for(var j=0; j<arraynum.length; j++){
-                document.write("Numero "+cont+": "+arraynum[j]+"<br>");
-            cont ++;
-            }
-            
-            
-
-            
-        </script>
-        
-
-      
-    </body>
-    </html>
-
-
-
-
-
-### 14. Crea una función que genere una contraseña aleatoria con la longitud que reciba como parámetro (8 caracteres por defecto), usando letras mayúsculas, minúsculas y dígitos.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 14</title>
-    <script>
-    // JavaScript Document
-
-    function aleatorio(min=1,max=100){
-        max += 1;
-        var aleat = Math.floor((Math.random() * (max-min))+min);
-        return aleat;
-    }
-
-    function aleaclave(num = 8){
-        
-        var clave = "";
-        var caracter = "";
-        var posicion = -1;
-        
-        var abcdario = ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z",0,1,2,3,4,5,6,7,8,9];
-        
-        for(var i=0; i<num; i++){
-            
-            posicion = aleatorio(0,abcdario.length - 1);
-            
-            caracter = abcdario[posicion];
-
-            clave = clave + caracter;
-        }
-        
-        return clave;
-        
-    }
-    </script>
-    </head>
-
-    <body>
-    <!--14) Crea una función que genere una clave – password – de forma aleatoria. Se le pasará un parámetro que
-    será la longitud de la clave deseada, por defecto será de 8 caracteres. Los caracteres válidos para generar la
-    clave serán los alfabéticos, distinguiendo entre mayúsculas y minúsculas, y los dígitos del 0 al 9.-->
-
-        <script>
-            
-            var caracteres = 12;
-            
-            var clave = aleaclave(caracteres);
-
-            document.write(clave);
-
-        </script>
-
-
-    </body>
-    </html>
-
-
-
-
-
-### 15. Repite el ejercicio 10 pasando los argumentos como un array.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 15</title>
-    <script>
-    // JavaScript Document
-
-    // JavaScript Document
-    function parentesis(arrai) {
-        var salida = "";
-        var car = "";
-        var concat = false;
-         
-        if (arrai[1] == 2) {
-            
-             for (var i = 0; i < arrai[0].length; i++) {
-
-                car = arrai[0][i];
-
-                if (car == ">") {
-                    concat = false;
-                }
-
-                if (concat) {
-                    salida = salida + car;
-                }
-
-                if (car == "<") {
-                    concat = true;
-                }
-            }
-        }
-        
-        else{
-
-            for (var i = 0; i < arrai[0].length; i++) {
-
-                car = arrai[0][i];
-
-                if (car == ")") {
-                    concat = false;
-                }
-
-                if (concat) {
-                    salida = salida + car;
-                }
-
-                if (car == "(") {
-                    concat = true;
-                }
-            }
-        }
-        return salida;
-    }
-    </script>
-    </head>
-
-    <body>
-
-        <script>
-        /*15) Realiza de nuevo el ejercicio 10 utilizando los argumentos como un array (arguments).*/
-            
-                var cadena = prompt("Intruduce un texto con algo entre paréntesis y algo entre < >");
-                var num = Number(prompt("Introduce 1 o 2"));
-            
-                var arrai = [cadena,num];
-            
-                var resultado = parentesis(arrai);
-                
-                document.write(resultado);
-        
-        
-        </script>
-
-    </body>
-    </html>
-
-
-
-
-
-### 16. Crea una función que reciba un número con decimales y lo devuelva con 2 decimales. Reescribe la función del ejercicio 6 usando esta nueva función.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 16</title>
-    <script>
-    // JavaScript Document
-
-    function dosdec(num){
-        
-        var salida = num.toFixed(2);
-        return salida;
-    }
-
-
-    function masiva(precio,iva){
-        var temp = (precio + precio*iva/100);
-        var devolver = dosdec(temp);
-        return devolver;
-    }
-    </script>
-    </head>
-
-    <body>
-
-        <script>
-            
-            /*16) Realiza una función que reciba un número – que puede contener decimales – y lo devuelva con 2
-    decimales. Reescribe la función del ejercicio 6 utilizando esta nueva función.*/
-        
-            var precio = Number(prompt("Introduce un número con decimales"));
-            
-            var iva = Number(prompt("Introduce el Iva"));
-            
-            var resultado = masiva(precio,iva);
-            
-            document.write("Precio Sin Iva: "+precio+"<br>Precio Con Iva: " +resultado);
-        
-        
-        
-        </script>
-
-    </body>
-    </html>
-
-
-
-
-
-### 17. Añade al objeto `Array`, mediante `prototype`, un método que pase cada elemento a mayúsculas y dé la vuelta al array.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 17</title>
-    </head>
-
-    <body>
-
-        <script>
-        
-            /*17) Crea una función en el objeto Array (prototype) que ponga al revés cada elemento del mismo y en
-    mayúsculas*/
-        
-            var letras = new Array("a","b","c","d");
-            
-            Array.prototype.revesmayus = function(){
-                for(var i=0;i<this.length;i++){
-                    this[i] = this[i].toUpperCase();
-                }
-                this.reverse();
-            }
-            
-            letras.revesmayus();
-            
-            var nombres = new Array("juan","carlos","pedro","Elías");
-            
-            nombres.revesmayus();
-            
-            for(var i=0; i< letras.length;i++){
-                document.write(letras[i]+"<br>");
-                document.write(nombres[i]+"<br>");
-            }
-            
-        </script>
-
-
-
-    </body>
-    </html>
-
-
-
-
-
-### 18. Comprueba si los paréntesis de una cadena están bien cerrados. Por ejemplo, «Jose ( luis (aragon) y ) seijo» es correcto, y «Jose ( luis )) aragon y (( seijo )» no. Usa un array al que añades un elemento con cada «(» y quitas uno con cada «)».
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 18</title>
-    </head>
-
-    <body>
-
-
-        <script>
-            /*18) Crea un script que compruebe si los paréntesis introducidos en una cadena de texto son correctos.
-        Ejemplo válido : Jose ( luis (aragon) y ) seijo
-        Pero si tecleamos : Jose ( luis )) aragon y (( seijo )
-        será incorrecto.
-        Para ello utiliza un array que inserte el valor “(“ cada vez que lo encuentres y elimina el último elemento del
-        array cada vez que encuentres “)”. Para eliminar tiene que existir por lo menos un valor. Si al final el array
-        está vacio el texto es correcto.*/
-
-            var profe = "( luis )) aragon y (( seijo )";
-            
-            var prueba = new Array();
-            var temp = "";
-            var cont = 0;
-            
-            for(var i = 0; i< profe.length; i++){
-                temp = profe[i];
-                if(temp == "("){
-                    prueba.unshift("(");
-                    cont ++;
-                }
-                if(temp == ")"){
-                    if (cont>0){
-                    prueba.pop();
-                        cont --;
-                        }
-                    else{
-                        prueba.unshift(")");
-                    }
-                }
-            }
-            
-            if(prueba.length == 0){
-                document.write("Los Paréntesis están correctos");
-            }
-            else{
-                document.write("Hay un paréntesis de más");
-            }
-            
-        </script>
-
-    </body>
-    </html>
-
-
-
-
-
-### 19. Carga un array con 50 nombres de alumnos, ordénalo alfabéticamente y repártelos al azar en una tabla de 10 filas y 5 columnas.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 19</title>
-    <script>
-    // JavaScript Document
-
-    //FUNCIÓN QUE CREA UNA TABLA CON LOS NOMBRES ALEATORIOS
-    function crearTabla(filas, columnas) {
-        var numero = 0;
-        var temp = "";
-        temp = "<table border>";
-        //BUCLE PARA RECORRER EL ARRAY BIDIMENSIONAL
-        for (var i = 0; i < filas; i++) {
-            temp += "<tr>";
-            for (var j = 0; j < columnas; j++) {
-                //GENERAMOS UN ALEATORIO ENTRE 0 Y EL TAMAÑO DEL ARRAY DE NOMBRES
-                numero = Math.floor(Math.random() * arrainom.length); //random de la longitud del array
-                //GUARDAMOS EL VALOR DE ESA POSICIÓN EN EL ARRAY DE NOMBRES
-                temp += "<td>" + arrainom[numero] + "</td>";
-                //BORRAMOS ESA POSICIÓN PARA QUE NO VUELVA A SALIR. EL TAMAÑO DEL ARRAY DISMINUYE EN 1
-                arrainom.splice(numero, 1);
-            }
-            temp += "</tr>";
-        }
-        temp += "</table>";
-        return temp;
-    }
-    </script>
-    </head>
-
-    <body>
-    <script>
-            /*19) Necesitamos distribuir un array de 50 alumnos, cuyos nombres están ordenados alfabéticamente, de
-    forma aleatoria en 10 filas y 5 columnas. Realiza un script que cargue un array con 50 nombres, los ordene
-    de forma alfabética y luego los distribuya de forma aleatoria con respecto al nombre entre las 10 filas y 5
-    columnas.*/
-
-    //DECLARACIÓN DEL STRING CON LOS 50 NOMBRES
-    var nombres = "Xilenia,Justa,Lucía,Paula,Cristina,Fara,Marta,Sara,Elena,Laura,Santiago,Jose,Manuel,Juan,David,Javier,Carlos,Daniel,Miguel,Pedro,Rania,Camila,Valentina,Isabella,Valeria,Daniela,Mariana,Piluca,Victoria,Gabriela,Ximena,Andrea,Natalia,Mía,Martina,Layla,Samantha,María,Carmela,Nicole,Alejandra,Paulina,Emily,Sandra,Fernanda,Luciana,Sofía,Melanie,Regina,Catalina";
-
-            //CONVERTIMOS EL STRING EN UN ARRAY
-            var arrainom = nombres.split(",");
-            
-            //ORDENAMOS EL ARRAY
-            arrainom.sort();
-            
-            var filas = 10;
-            var columnas = 5;
-            
-        //LLAMADA A LA FUNCIÓN CREARTABLA
-        
-        var resultado = crearTabla(filas,columnas);
-        
-        document.write(resultado);
-        
-        
-            
-            
-            
-        
-        
-            
-            
-        </script>
-    </body>
-    </html>
-
-
-
-
-
-### 20. Crea dos arrays de 10 números aleatorios y ordénalos. Después crea un tercer array de 20 elementos, también ordenado, que se vaya llenando mientras recorres los otros dos (sin ordenarlo al final).
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-    <title>Ejercicio 20</title>
-    <script>
-    // JavaScript Document
-
-    function aleatorio(min=1,max=100){
-        var aleat = Math.round((Math.random() * (max-min))+min);
-        return aleat;
-    }
-    </script>
-    </head>
-
-    <body>
-
-    <script>
-        /*20) Crea dos arrays de 10 elementos y rellénalo con valores aleatorios. Luego ordena los dos arrays. Realiza
-    un script que cree un tercer array de 20 elementos con los elementos de los dos arrays anteriores y ordenados
-    (hay que ir creándolo a medida que se lean los arrays, no vale ordenarlo al final de todo)*/
-        
-        //DECLARAMOS LOS DOS ARRAYS DE 10 ELEMENTOS
-        var array1 = new Array(10);
-        var array2 = new Array(10);
-        var array3 = new Array();
-        
-        //LOS LLENAMOS CON NÚMEROS ALEATORIOS DEL 1 AL 100
-        for(var i=0; i<10; i++){
-            array1[i] = aleatorio();
-            array2[i] = aleatorio();
-        }
-        
-        //ORDENAMOS LOS DOS ARRAYS
-        array1.sort(function(a,b){return a-b});
-        array2.sort(function(a,b){return a-b});
-        
-        //BUCLE PARA UNIR LOS DOS ARRAYS EN EL TERCER ARRAY
-        for(i=0;i<array1.length; i++){
-            
-            //REVISAR ALGORITMO DE ORDENACIÓN
-            if(array1[i] > array2[i]){
-                array3.push(array2[i]);
-                array3.push(array1[i]);
-            }
-            else{
-                array3.push(array1[i]);
-                array3.push(array2[i]);
-            }
-        }
-        
-        //IMPRIMIMOS EL TERCER ARRAY
-        for(i=0;i<array3.length; i++){
-            document.write(array3[i]+"<br>");
-        }
-        
-
-        </script>
-    </body>
-    </html>
-
-**Nota:** esta solución compara solo los elementos que están en la misma posición, así que el resultado no siempre queda ordenado. La forma correcta es la mezcla de la ordenación *merge sort*: avanzar en cada array por separado y copiar siempre el menor de los dos.
-
-    var i = 0, j = 0;
-    while (i < array1.length && j < array2.length) {
-      if (array1[i] <= array2[j]) array3.push(array1[i++]);
-      else array3.push(array2[j++]);
-    }
-    while (i < array1.length) array3.push(array1[i++]);
-    while (j < array2.length) array3.push(array2[j++]);
-
-
-
-
-
-### 21. Programa la reserva de butacas de un cine de 13 filas y 20 columnas: muestra la sala con las butacas ocupadas, pide fila y columna, indica si está libre, confirma la reserva y lista las butacas reservadas.
-
-#### Código:
-
-
-    <!doctype html>
-    <html>
-
-    <head>
-      <meta charset="utf-8">
-      <title>Ejercicio 21</title>
-      <script>
-    //NUMERO DE FILAS Y COLUMNAS
-    var fil = 13;
-    var col = 20;
-    //CREAMOS EL ARRAY DE 13 ELEMENTOS PARA LAS FILAS
-    var arraysala = new Array(13);
-
-    //BUCLE PARA CREAR EL ARRAY BIDIMENSIONAL PARA LAS COLUMNAS EN CADA FILA
-    for (var i = 0; i < arraysala.length; i++) {
-        arraysala[i] = new Array(20);
-    }
-
-    //MÉTODO RESERVAR BUTACA
-    function reservar(filabutaca, colbutaca, nombre) {
-        var devolver = 0;
-        if (arraysala[filabutaca][colbutaca] == undefined) {
-            arraysala[filabutaca][colbutaca] = nombre;
-            devolver = true;
-        } else {
-            devolver = false;
-        }
-        return devolver;
-    }
-
-    //MÉTODO IMPRIMIR PATIO DE BUTACAS
-    function imprimir() {
-        var temp = "";
-        temp = "<table class='patio'><tr><th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr>";
-        for (var i = 0; i < fil; i++) {
-            temp = temp + "<tr><th>" + i + "</th>";
-            for (var j = 0; j < col; j++) {
-                if (arraysala[i][j] == undefined) {
-                    temp = temp + "<td class='libre'><button type='button' class='boton' onclick='reserbut(" + i + "," + j + ")'>" + i + "-" + j + "<br>Libre</td>";
-                } else {
-                    temp = temp + "<td class='ocupado'>" + i + "-" + j + "<br>" + arraysala[i][j] + "</td>";
-                }
-            }
-            temp = temp + "</tr>";
-        }
-        temp = temp + "</table>";
-
-        return temp;
-    }
-
-    //CAPTURA DEL EVENTO DEL BOTÓN RESERVAR. LLAMA AL MÉTODO RESERVAR Y IMPRIMIR
-    function reserbut(fila, columna) {
-        var nombre = prompt("Introduce tu nombre");
-        var resultado = reservar(fila, columna, nombre);
-        if (!resultado) {
-            alert("Butaca reservada");
-        }
-        var impresion = imprimir();
-        document.getElementById("patiobutacas").innerHTML = impresion;
-    }
-
-    //CAPTURA DEL EVENTO DEL BOTÓN VER PATIO DE BUTACAS. LLAMA A IMPRIMIR
-    function llamaImprimir() {
-        var impresion = imprimir();
-        document.getElementById("patiobutacas").innerHTML = impresion;
-    }
-
-    //CAPTURA DEL EVENTO DEL BOTÓN ANULAR RESERVA. ANULA Y LLAMA A IMPRIMIR
-    function llamaAnular() {
-        var fila = Number(prompt("Introduce la fila"));
-        var columna = Number(prompt("Introduce la columna"));
-        if(arraysala[fila][columna] != undefined){
-            arraysala[fila][columna] = undefined;
-            alert("Reserva anulada");
-        }
-        llamaImprimir();
-    }
-    </script>
-      <style>
-    /*-----------ESTILOS DE LOS DIVS-------------*/
-    #cuerpo {
-        width: 80%;
-        background-color: darkturquoise;
-        margin: 0 auto;
-    }
-    #botones {
-        width: 100%;
-        margin: 0 auto;
-        text-align: center;
-    }
-    #patiobutacas {
-        width: 100%;
-        margin: 0 auto;
-        padding: 5px;
-    }
-    /*---------------FORMULARIO BOTÓN VER-------------*/
-    .form {
-        text-align: center;
-        margin: 0 auto;
-        font-size: 25px;
-        padding: 5px;
-    }
-    .form td {
-        border: 1px solid blue;
-    }
-    .botonver {
-        width: 80px;
-        padding: 6px 8px;
-        background-color: blue;
-        color: white;
-        font-size: 20px;
-    }
-    .botonanular{
-        width: 80px;
-        padding: 6px 8px;
-        background-color: red;
-        color: white;
-        font-size: 20px;
-    }
-    /*----------TABLA DE BUTACAS----------------*/
-    .patio {
-        margin: 0 auto;
-    }
-    .patio td {
-        width: 60px;
-        height: 60px;
-        text-align: center;
-    }
-    .patio td:hover {
-        color: white;
-    }
-    .patio th {
-        background-color: white;
-    }
-    .ocupado {
-        background-color: #CC3C3C;
-    }
-    .ocupado:hover {
-    }
-    .libre {
-        background-color: #60B40F;
-    }
-    .libre:hover {
-    }
-    .boton {
-        width: 60px;
-        height: 60px;
-        background-color: green;
-    }
-    .boton:hover {
-        color: white;
-    }
-    /*----------------FIN DEL CSS---------------------*/
     </style>
     </head>
-
     <body>
+    <h1>Precio con IVA</h1>
+    <label>Precio sin IVA <input id="precio" type="number" step="0.01" value="100"></label>
+    <button id="calcular">Calcular</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
 
-      <!--21) Haz un script que permita reservar butacas en un cine de 13 filas y 20 columnas. Necesitaremos :
-    imprimir la sala indicando las butacas ocupadas. Preguntar al usuario fila y columna deseada. Indicar si está
-    libre o no. Si está libre confirmar la petición. Listar solo las butacas reservadas. Realiza las funciones
-    necesarias.-->
-      
-        
-          <h1>Compra de Entradas</h1>
-          <table class="form">
-            <tr>
-              <th colspan="2">Ver Patio de Butacas</th>
-              <th>
-                <button type="button" class="botonver" onclick="llamaImprimir()">Ver</button>
-              </th>
-            </tr>
-          </table>
-          
-        
-        
-        
-            <table class="form">
-            <tr>
-              <th colspan="2">Anular reserva</th>
-              <th>
-          <button type="button" class="botonanular" onclick="llamaAnular()">Anular</button>
-          </th>
-            </tr>
-          </table>
-        
-      
+    function conIva(precio) {
+      return Math.round(precio * 1.21 * 100) / 100;
+    }
 
+    document.getElementById('calcular').addEventListener('click', () => {
+      const precio = Number(document.getElementById('precio').value);
+      mostrar(precio + ' € + 21 % IVA = ' + conIva(precio).toFixed(2) + ' €');
+    });
+    </script>
     </body>
-
     </html>
 
 
 
 
 
-### 22. Pide una frase por teclado y crea un array con sus palabras. Muestra el número de palabras, la primera y la última, el array ordenado de la A a la Z y de la Z a la A, y todo en mayúsculas.
+### 6. Crea una función que reciba un precio y un porcentaje de IVA y devuelva el precio final con dos decimales.
 
 #### Código:
 
 
-    <!doctype html>
-    <html>
+    <!DOCTYPE html>
+    <html lang="es">
     <head>
     <meta charset="utf-8">
-    <title>Ejercicio 22</title>
+    <title>Precio con el IVA indicado</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
     </head>
-
     <body>
+    <h1>Precio con IVA</h1>
+    <label>Precio <input id="precio" type="number" step="0.01" value="50"></label>
+    <label>IVA % <input id="iva" type="number" value="10"></label>
+    <button id="calcular">Calcular</button>
+    
     <script>
-        /*22) Pide una arrayPalabras por teclado. Crea un array con cada una de las palabras de la arrayPalabras introducida.
-    Indica :
-    - Número de palabras
-    - La primera y última palabra del array
-    - Muestra el array ordenado de la a-z
-    - Muestra el array ordenado de la z-a
-    - Convierte todo el array a mayúsculas.*/
-        
-        var textoTeclado = prompt("Introduce un texto");
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
 
-        var texto = textoTeclado.toLowerCase();
-        
-        var arrayPalabras = texto.split(" ");
-        
-        var numpalabras = arrayPalabras.length;
-        
-        document.write("Número de palabras: "+numpalabras+"<br>");
-        
-        var primera = arrayPalabras[0];
-        
-        document.write("Primera palabra: "+primera+"<br>");
-        
-        var ultima = arrayPalabras[arrayPalabras.length-1];
-        
-        document.write("Última palabra: "+ultima+"<br>");
-        
-        var ordenado = arrayPalabras.sort();
-        
-        document.write("Palabras ordenadas A - Z: "+ordenado+"<br>");
-        
-        var reves = arrayPalabras.reverse();
-        
-        document.write("Palabras ordenadas Z - A: "+reves+"<br>");
-        
-        for(var i=0;i<arrayPalabras.length; i++){
-            document.write(arrayPalabras[i].toUpperCase()+" ");
-        }
-        
-        
+    function conIva(precio, iva) {
+      return Math.round(precio * (1 + iva / 100) * 100) / 100;
+    }
 
-        </script>
-
+    document.getElementById('calcular').addEventListener('click', () => {
+      const precio = Number(document.getElementById('precio').value);
+      const iva = Number(document.getElementById('iva').value);
+      mostrar(precio + ' € con ' + iva + ' % de IVA = ' + conIva(precio, iva).toFixed(2) + ' €');
+    });
+    </script>
     </body>
     </html>
 
 
 
-¿Quieres practicar con corrección automática? Prueba los [retos de JavaScript de easycode](https://easycode.es/retos.html).
+
+
+### 7. Modifica la función anterior para que, si no se indica el IVA, use un 10 % por defecto.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>IVA por defecto</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Parámetro por defecto</h1>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    // Si la llamada no incluye el segundo argumento, iva vale 10
+    function conIva(precio, iva = 10) {
+      return Math.round(precio * (1 + iva / 100) * 100) / 100;
+    }
+
+    mostrar('conIva(100)     → ' + conIva(100));
+    mostrar('conIva(100, 21) → ' + conIva(100, 21));
+    mostrar('conIva(100, 4)  → ' + conIva(100, 4));
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 8. Crea una función que reciba un texto y lo devuelva al revés.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Texto al revés</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Dar la vuelta a un texto</h1>
+    <input id="texto" value="Hola, mundo"> <button id="girar">Dar la vuelta</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function alReves(texto) {
+      let resultado = '';
+      for (let i = texto.length - 1; i >= 0; i--) resultado += texto[i];
+      return resultado;
+      // Versión corta: return [...texto].reverse().join('');
+    }
+
+    document.getElementById('girar').addEventListener('click', () => {
+      mostrar(alReves(document.getElementById('texto').value));
+    });
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 9. Crea una función que devuelva el texto que hay entre paréntesis dentro de una cadena, o una cadena vacía si no hay paréntesis.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Texto entre paréntesis</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Entre paréntesis</h1>
+    <input id="texto" size="40" value="Madrid (capital de España)"> <button id="buscar">Buscar</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function entreParentesis(texto) {
+      const inicio = texto.indexOf('(');
+      const fin = texto.indexOf(')', inicio + 1);
+      if (inicio === -1 || fin === -1) return '';
+      return texto.slice(inicio + 1, fin);
+    }
+
+    document.getElementById('buscar').addEventListener('click', () => {
+      const r = entreParentesis(document.getElementById('texto').value);
+      mostrar(r ? 'Encontrado: "' + r + '"' : 'No hay texto entre paréntesis');
+    });
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 10. Crea una función que reciba un texto y un modo: con el modo 1 devuelve lo que hay entre paréntesis y con el modo 2 lo que hay entre \< y \>. Por defecto usará el modo 1.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Texto entre delimitadores</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Entre delimitadores</h1>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function entre(texto, modo = 1) {
+      const [abre, cierra] = modo === 2 ? ['<', '>'] : ['(', ')'];
+      const inicio = texto.indexOf(abre);
+      const fin = texto.indexOf(cierra, inicio + 1);
+      return (inicio === -1 || fin === -1) ? '' : texto.slice(inicio + 1, fin);
+    }
+
+    const ejemplo = 'Nota (importante) para <Ana>';
+    mostrar('Texto: ' + ejemplo);
+    mostrar('entre(texto)    → "' + entre(ejemplo) + '"');
+    mostrar('entre(texto, 2) → "' + entre(ejemplo, 2) + '"');
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 11. Crea una función que devuelva un número entero aleatorio entre un mínimo y un máximo (ambos incluidos), por defecto entre 1 y 100.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Número aleatorio entre dos valores</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Aleatorios</h1><button id='otra'>Generar otra vez</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function aleatorio(min = 1, max = 100) {
+      // Math.random() da un valor en [0, 1); lo escalamos al rango y redondeamos hacia abajo
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function demo() {
+      document.getElementById('resultado').textContent = '';
+      mostrar('aleatorio()      → ' + aleatorio());
+      mostrar('aleatorio(1, 6)  → ' + aleatorio(1, 6) + '  (un dado)');
+      mostrar('aleatorio(-5, 5) → ' + aleatorio(-5, 5));
+    }
+    demo();
+    document.getElementById('otra').addEventListener('click', demo);
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 12. Crea una función que reciba una fecha y un formato y devuelva la fecha como texto: formato 1, «martes, 12 de abril de 2015»; formato 2, «12/04/2015 18:14 h». Por defecto usará el formato 1.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Formatear una fecha</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Fechas</h1>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+                   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const dos = n => String(n).padStart(2, '0');
+
+    function formatearFecha(fecha, formato = 1) {
+      if (formato === 2) {
+        return dos(fecha.getDate()) + '/' + dos(fecha.getMonth() + 1) + '/' + fecha.getFullYear() +
+               ' ' + dos(fecha.getHours()) + ':' + dos(fecha.getMinutes()) + ' h';
+      }
+      return DIAS[fecha.getDay()] + ', ' + fecha.getDate() + ' de ' + MESES[fecha.getMonth()] +
+             ' de ' + fecha.getFullYear();
+    }
+
+    const ahora = new Date();
+    mostrar('Formato 1: ' + formatearFecha(ahora));
+    mostrar('Formato 2: ' + formatearFecha(ahora, 2));
+    mostrar('Otra fecha: ' + formatearFecha(new Date(2015, 3, 12, 18, 14)));
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 13. Genera 100 números aleatorios distintos entre 1 y 1000, guárdalos en un array, ordénalos y comprueba que no hay ninguno repetido.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>100 aleatorios sin repetir</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Sin repetidos</h1>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    const aleatorio = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+    const numeros = [];
+    while (numeros.length < 100) {
+      const n = aleatorio(1, 1000);
+      if (!numeros.includes(n)) numeros.push(n);   // solo lo guardamos si no estaba
+    }
+
+    // sort sin función compara como texto ("100" < "9"), por eso le pasamos una resta
+    numeros.sort((a, b) => a - b);
+
+    let repetidos = 0;
+    for (let i = 1; i < numeros.length; i++) {
+      if (numeros[i] === numeros[i - 1]) repetidos++;
+    }
+    mostrar(numeros.join(', '));
+    mostrar('\nCantidad: ' + numeros.length + ' · Repetidos: ' + repetidos);
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 14. Crea una función que genere una contraseña aleatoria de la longitud indicada (8 por defecto) con letras mayúsculas, minúsculas y dígitos.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Generar una contraseña</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Contraseña aleatoria</h1>
+    <label>Longitud <input id="largo" type="number" min="4" max="64" value="12"></label>
+    <button id="generar">Generar</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function generarClave(longitud = 8) {
+      const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      let clave = '';
+      for (let i = 0; i < longitud; i++) {
+        clave += caracteres[Math.floor(Math.random() * caracteres.length)];
+      }
+      return clave;
+    }
+
+    document.getElementById('generar').addEventListener('click', () => {
+      mostrar(generarClave(Number(document.getElementById('largo').value) || 8));
+    });
+    // Para contraseñas reales usa crypto.getRandomValues, que es criptográficamente seguro
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 15. Repite el ejercicio 10, pero leyendo los parámetros con el objeto `arguments` en lugar de nombrarlos.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Usar arguments</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>El objeto arguments</h1>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function entre() {
+      // arguments contiene todo lo que se pasó a la función, aunque no tenga nombre
+      const texto = arguments[0] || '';
+      const modo = arguments.length > 1 ? arguments[1] : 1;
+      const [abre, cierra] = modo === 2 ? ['<', '>'] : ['(', ')'];
+      const inicio = texto.indexOf(abre);
+      const fin = texto.indexOf(cierra, inicio + 1);
+      return (inicio === -1 || fin === -1) ? '' : texto.slice(inicio + 1, fin);
+    }
+
+    const ejemplo = 'Recoger el pedido (mañana) en <tienda centro>';
+    mostrar('Argumentos: 1 → "' + entre(ejemplo) + '"');
+    mostrar('Argumentos: 2 → "' + entre(ejemplo, 2) + '"');
+    // Hoy se prefiere la sintaxis de parámetros rest: function entre(...args)
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 16. Crea una función que redondee un número a dos decimales y úsala para reescribir la función del ejercicio 6.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Redondear a dos decimales</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Reutilizar funciones</h1>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function dosDecimales(numero) {
+      return Math.round(numero * 100) / 100;
+    }
+
+    function conIva(precio, iva) {
+      return dosDecimales(precio * (1 + iva / 100));
+    }
+
+    mostrar('dosDecimales(3.14159) → ' + dosDecimales(3.14159));
+    mostrar('dosDecimales(1.005)   → ' + dosDecimales(1.005) + '  (los decimales en binario no son exactos)');
+    mostrar('conIva(19.99, 21)     → ' + conIva(19.99, 21));
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 17. Añade a los arrays, con `prototype`, un método que pase cada elemento a mayúsculas y les dé la vuelta.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Método propio en Array.prototype</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Ampliar Array</h1>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    // Todos los arrays heredan de Array.prototype, así que el método estará en todos
+    Array.prototype.mayusculasAlReves = function () {
+      return this.map(elemento => String(elemento).toUpperCase()).reverse();
+    };
+
+    const frutas = ['pera', 'manzana', 'kiwi'];
+    mostrar(JSON.stringify(frutas) + ' → ' + JSON.stringify(frutas.mayusculasAlReves()));
+    mostrar('El array original no cambia: ' + JSON.stringify(frutas));
+    // Ampliar objetos nativos sirve para aprender, pero en proyectos reales es mejor evitarlo
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 18. Comprueba si los paréntesis de un texto están bien cerrados usando un array como pila: se añade un elemento con cada «(» y se quita uno con cada «)».
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Paréntesis equilibrados</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>¿Paréntesis correctos?</h1>
+    <input id="texto" size="40" value="Ana (y Luis (de Vigo)) llegan"> <button id="comprobar">Comprobar</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    function parentesisCorrectos(texto) {
+      const pila = [];
+      for (const caracter of texto) {
+        if (caracter === '(') {
+          pila.push(caracter);
+        } else if (caracter === ')') {
+          if (pila.length === 0) return false;   // se cierra uno que no se había abierto
+          pila.pop();
+        }
+      }
+      return pila.length === 0;                   // si sobra alguno, falta cerrarlo
+    }
+
+    document.getElementById('comprobar').addEventListener('click', () => {
+      const texto = document.getElementById('texto').value;
+      mostrar('"' + texto + '" → ' + (parentesisCorrectos(texto) ? 'correcto' : 'incorrecto'));
+    });
+    mostrar('"Ana ( Luis )) y (( Eva )" → ' + (parentesisCorrectos('Ana ( Luis )) y (( Eva )') ? 'correcto' : 'incorrecto'));
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 19. Ordena alfabéticamente una lista de 50 nombres y después repártelos al azar en una tabla de 10 filas y 5 columnas.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Repartir alumnos al azar</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Distribución de la clase</h1><button id='repartir'>Repartir de nuevo</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    const nombres = ('Abril Adrián Aitana Alba Alejandro Álex Alma Álvaro Ana Ángel Bruno Carla Carlos Claudia ' +
+      'Daniel David Diego Elena Emma Eric Gabriel Hugo Iker Inés Irene Iván Jaime Javier Jorge Julia Laura Leo ' +
+      'Lucas Lucía Manuel Marco Marta Mateo Martín Nora Olivia Pablo Paula Rubén Sara Sofía Thiago Valeria Vega Zoe').split(' ');
+
+    nombres.sort((a, b) => a.localeCompare(b, 'es'));   // orden alfabético con acentos
+    mostrar('Orden alfabético: ' + nombres.join(', '));
+
+    // Mezcla de Fisher-Yates: intercambia cada posición con otra al azar
+    function mezclar(lista) {
+      const copia = [...lista];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function repartir() {
+      const mezcla = mezclar(nombres);
+      const tabla = document.createElement('table');
+      for (let f = 0; f < 10; f++) {
+        const fila = tabla.insertRow();
+        for (let c = 0; c < 5; c++) fila.insertCell().textContent = mezcla[f * 5 + c];
+      }
+      document.getElementById('zona').replaceChildren(tabla);
+    }
+    repartir();
+    document.getElementById('repartir').addEventListener('click', repartir);
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 20. Crea dos arrays de 10 números aleatorios y ordénalos. Después construye un tercer array de 20 elementos ordenado, mezclando los dos mientras los recorres (sin ordenarlo al final).
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Mezclar dos arrays ordenados</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Mezcla ordenada</h1>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    const aleatorio = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const a = Array.from({ length: 10 }, () => aleatorio(1, 100)).sort((x, y) => x - y);
+    const b = Array.from({ length: 10 }, () => aleatorio(1, 100)).sort((x, y) => x - y);
+
+    // Dos índices, uno por array: en cada paso copiamos el menor de los dos elementos actuales
+    const mezcla = [];
+    let i = 0, j = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] <= b[j]) mezcla.push(a[i++]);
+      else mezcla.push(b[j++]);
+    }
+    // Lo que quede en uno de los dos ya está ordenado
+    while (i < a.length) mezcla.push(a[i++]);
+    while (j < b.length) mezcla.push(b[j++]);
+
+    mostrar('A: ' + a.join(', '));
+    mostrar('B: ' + b.join(', '));
+    mostrar('Mezcla: ' + mezcla.join(', '));
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 21. Programa la reserva de butacas de un cine de 13 filas y 20 columnas: muestra la sala con las butacas ocupadas, permite elegir fila y columna, avisa si ya está ocupada, confirma la reserva y lista las reservadas.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Reserva de butacas</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Cine</h1>
+    <p>Pulsa una butaca libre para reservarla.</p>
+    
+    <button id="listar" class="sec">Ver reservadas</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    const FILAS = 13, COLUMNAS = 20;
+    // Matriz de 13 × 20 con false (libre) en todas las posiciones
+    const sala = Array.from({ length: FILAS }, () => Array(COLUMNAS).fill(false));
+
+    // Unas cuantas butacas ocupadas de ejemplo
+    for (let k = 0; k < 25; k++) {
+      sala[Math.floor(Math.random() * FILAS)][Math.floor(Math.random() * COLUMNAS)] = true;
+    }
+
+    function pintarSala() {
+      const tabla = document.createElement('table');
+      sala.forEach((fila, f) => {
+        const tr = tabla.insertRow();
+        tr.insertCell().textContent = f + 1;
+        fila.forEach((ocupada, c) => {
+          const td = tr.insertCell();
+          td.textContent = ocupada ? '■' : '□';
+          td.title = 'Fila ' + (f + 1) + ', butaca ' + (c + 1);
+          td.style.cursor = ocupada ? 'not-allowed' : 'pointer';
+          td.style.color = ocupada ? '#dc2626' : '#16a34a';
+          td.addEventListener('click', () => reservar(f, c));
+        });
+      });
+      document.getElementById('sala').replaceChildren(tabla);
+    }
+
+    function reservar(f, c) {
+      if (sala[f][c]) {
+        mostrar('La fila ' + (f + 1) + ', butaca ' + (c + 1) + ' ya está ocupada');
+        return;
+      }
+      if (confirm('¿Reservar la fila ' + (f + 1) + ', butaca ' + (c + 1) + '?')) {
+        sala[f][c] = true;
+        mostrar('Reservada: fila ' + (f + 1) + ', butaca ' + (c + 1));
+        pintarSala();
+      }
+    }
+
+    document.getElementById('listar').addEventListener('click', () => {
+      const lista = [];
+      sala.forEach((fila, f) => fila.forEach((ocupada, c) => { if (ocupada) lista.push((f + 1) + '-' + (c + 1)); }));
+      mostrar('Butacas ocupadas (' + lista.length + '): ' + lista.join(', '));
+    });
+    pintarSala();
+    </script>
+    </body>
+    </html>
+
+
+
+
+
+### 22. Pide una frase y crea un array con sus palabras. Muestra cuántas hay, la primera y la última, el array ordenado de la A a la Z y de la Z a la A, y todas en mayúsculas.
+
+#### Código:
+
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="utf-8">
+    <title>Analizar las palabras de una frase</title>
+    <style>
+    body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+    button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+    button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+    table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+    .resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+    .par{background:#dbeafe}.impar{background:#fef3c7}
+
+    </style>
+    </head>
+    <body>
+    <h1>Palabras</h1>
+    <input id="frase" size="45" value="el perro de san roque no tiene rabo"> <button id="analizar">Analizar</button>
+    
+    <script>
+    // Escribe una línea en el recuadro de resultados
+    function mostrar(texto) {
+      document.getElementById('resultado').textContent += texto + '\n';
+    }
+
+    document.getElementById('analizar').addEventListener('click', () => {
+      // split con una expresión regular separa por uno o más espacios
+      const palabras = document.getElementById('frase').value.trim().split(/\s+/).filter(Boolean);
+      document.getElementById('resultado').textContent = '';
+      if (palabras.length === 0) { mostrar('Escribe alguna palabra'); return; }
+
+      const az = [...palabras].sort((a, b) => a.localeCompare(b, 'es'));   // copia para no tocar el original
+      mostrar('Número de palabras: ' + palabras.length);
+      mostrar('Primera: ' + palabras[0] + ' · Última: ' + palabras[palabras.length - 1]);
+      mostrar('A-Z: ' + az.join(', '));
+      mostrar('Z-A: ' + [...az].reverse().join(', '));
+      mostrar('Mayúsculas: ' + palabras.map(p => p.toUpperCase()).join(' '));
+    });
+    </script>
+    </body>
+    </html>
+
+
+
+Para practicar con corrección automática, prueba los [retos de JavaScript de easycode](https://easycode.es/retos.html).

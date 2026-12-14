@@ -1,40 +1,36 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 17</title>
+<title>Método propio en Array.prototype</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Ampliar Array</h1>
+<div id="resultado" class="resultado"></div>
+<script>
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
 
-	<script>
-	
-		/*17) Crea una función en el objeto Array (prototype) que ponga al revés cada elemento del mismo y en
-mayúsculas*/
-	
-		var letras = new Array("a","b","c","d");
-		
-		Array.prototype.revesmayus = function(){
-			for(var i=0;i<this.length;i++){
-				this[i] = this[i].toUpperCase();
-			}
-			this.reverse();
-		}
-		
-		letras.revesmayus();
-		
-		var nombres = new Array("juan","carlos","pedro","Elías");
-		
-		nombres.revesmayus();
-		
-		for(var i=0; i< letras.length;i++){
-			document.write(letras[i]+"<br>");
-			document.write(nombres[i]+"<br>");
-		}
-		
-	</script>
+// Todos los arrays heredan de Array.prototype, así que el método estará en todos
+Array.prototype.mayusculasAlReves = function () {
+  return this.map(elemento => String(elemento).toUpperCase()).reverse();
+};
 
-
-
+const frutas = ['pera', 'manzana', 'kiwi'];
+mostrar(JSON.stringify(frutas) + ' → ' + JSON.stringify(frutas.mayusculasAlReves()));
+mostrar('El array original no cambia: ' + JSON.stringify(frutas));
+// Ampliar objetos nativos sirve para aprender, pero en proyectos reales es mejor evitarlo
+</script>
 </body>
 </html>

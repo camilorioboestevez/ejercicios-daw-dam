@@ -1,77 +1,41 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 15</title>
-<script>
-// JavaScript Document
+<title>Usar arguments</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-// JavaScript Document
-function parentesis(arrai) {
-	var salida = "";
-	var car = "";
-	var concat = false;
-	 
-	if (arrai[1] == 2) {
-		
-		 for (var i = 0; i < arrai[0].length; i++) {
-
-			car = arrai[0][i];
-
-			if (car == ">") {
-				concat = false;
-			}
-
-			if (concat) {
-				salida = salida + car;
-			}
-
-			if (car == "<") {
-				concat = true;
-			}
-		}
-	}
-	
-	else{
-
-		for (var i = 0; i < arrai[0].length; i++) {
-
-			car = arrai[0][i];
-
-			if (car == ")") {
-				concat = false;
-			}
-
-			if (concat) {
-				salida = salida + car;
-			}
-
-			if (car == "(") {
-				concat = true;
-			}
-		}
-	}
-	return salida;
-}
-</script>
+</style>
 </head>
-
 <body>
+<h1>El objeto arguments</h1>
+<div id="resultado" class="resultado"></div>
+<script>
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
 
-	<script>
-	/*15) Realiza de nuevo el ejercicio 10 utilizando los argumentos como un array (arguments).*/
-		
-		    var cadena = prompt("Intruduce un texto con algo entre paréntesis y algo entre < >");
-			var num = Number(prompt("Introduce 1 o 2"));
-		
-			var arrai = [cadena,num];
-		
-			var resultado = parentesis(arrai);
-			
-			document.write(resultado);
-	
-	
-	</script>
+function entre() {
+  // arguments contiene todo lo que se pasó a la función, aunque no tenga nombre
+  const texto = arguments[0] || '';
+  const modo = arguments.length > 1 ? arguments[1] : 1;
+  const [abre, cierra] = modo === 2 ? ['<', '>'] : ['(', ')'];
+  const inicio = texto.indexOf(abre);
+  const fin = texto.indexOf(cierra, inicio + 1);
+  return (inicio === -1 || fin === -1) ? '' : texto.slice(inicio + 1, fin);
+}
 
+const ejemplo = 'Recoger el pedido (mañana) en <tienda centro>';
+mostrar('Argumentos: 1 → "' + entre(ejemplo) + '"');
+mostrar('Argumentos: 2 → "' + entre(ejemplo, 2) + '"');
+// Hoy se prefiere la sintaxis de parámetros rest: function entre(...args)
+</script>
 </body>
 </html>

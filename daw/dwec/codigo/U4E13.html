@@ -1,56 +1,44 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 13</title>
-<script>
-// JavaScript Document
+<title>100 aleatorios sin repetir</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-function aleatorio(min=1,max=100){
-	max += 1;
-	var aleat = Math.floor((Math.random() * (max-min))+min);
-	return aleat;
-}
-</script>
+</style>
 </head>
-
 <body>
-<!--13) Genera 100 números enteros aleatorios no repetidos entre 1 y 1000 y guardarlos en array. Luego
-ordenalos y listalos para comprobar si están repetidos.--> 
+<h1>Sin repetidos</h1>
+<div id="resultado" class="resultado"></div>
+<script>
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
 
-	<script>
-		
-		var arraynum = new Array();
-		var temp = 0;
-		var copia = true;
-		var j = 0;
-		
-		for(var i=0; i<100; i++){
-			do{
-				j = 0;
-				copia = true;
-				temp = aleatorio(1,1000);
-				for(j=0; j<arraynum.length; j++){
-					if(temp == arraynum[j]){
-						copia = false;
-					}
-				}
-			}while(copia == false);	
-			arraynum[i] = temp;
-		}
-		arraynum.sort(function(a,b){return a-b});
-		var cont = 0;
-		for(var j=0; j<arraynum.length; j++){
-			document.write("Numero "+cont+": "+arraynum[j]+"<br>");
-		cont ++;
-		}
-		
-		
+const aleatorio = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-		
-	</script>
-	
+const numeros = [];
+while (numeros.length < 100) {
+  const n = aleatorio(1, 1000);
+  if (!numeros.includes(n)) numeros.push(n);   // solo lo guardamos si no estaba
+}
 
-  
+// sort sin función compara como texto ("100" < "9"), por eso le pasamos una resta
+numeros.sort((a, b) => a - b);
+
+let repetidos = 0;
+for (let i = 1; i < numeros.length; i++) {
+  if (numeros[i] === numeros[i - 1]) repetidos++;
+}
+mostrar(numeros.join(', '));
+mostrar('\nCantidad: ' + numeros.length + ' · Repetidos: ' + repetidos);
+</script>
 </body>
 </html>

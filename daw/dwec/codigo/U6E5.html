@@ -1,110 +1,44 @@
-<!-- 5) Crea un “div” con un contenido de varios párrafos cuando el usuario haga click en un botón. -->
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <title>Ejercicio 5 - Tema 6</title>
-    <style>
-        .cabecera,
-        .principal,
-        .enunciado,
-        .pie {
-            padding: 20px;
-            margin-top: 20px;
-        }
+<meta charset="utf-8">
+<title>Crear un div con párrafos</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-        #parrafos {
-            padding: 20px;
-        }
-
-        #botones {
-            padding: 20px;
-            text-align: center;
-        }
-        button{
-            margin: 5px;
-        }
-    </style>
-    <script>
-        function generaDiv() {
-            // Obtener la referencia del elemento body
-            var body = document.getElementsByTagName("body")[0];
-            // Crea un elemento Div
-            var elemDiv = document.createElement("div");
-            //Creamos un elemento párrafo 1
-            var elemParrafo1 = document.createElement("p");
-            //Creamos el contenido del párrafo 1
-            var contenido1 = document.createTextNode("Este es el primer párrafo");
-            //Añadimos el nodo Text como hijo del elemento párrafo 1
-            elemParrafo1.appendChild(contenido1);
-            //Creamos el elemento párrafo 2
-            var elemParrafo2 = document.createElement("p");
-            //Creamos el contenido del párrafo 2
-            var contenido2 = document.createTextNode("Este es el segundo párrafo");
-            //Añadimos el nodo Text como hijo del elemento párrafo 2
-            elemParrafo2.appendChild(contenido2);
-            //Creamos el elemento párrafo 3
-            var elemParrafo3 = document.createElement("p");
-            //Creamos el contenido del párrafo 2
-            var contenido3 = document.createTextNode("Este es el tercer párrafo");
-            //Añadimos el nodo Text como hijo del elemento párrafo 3
-            elemParrafo3.appendChild(contenido3);
-            //Añadimos el nodo párrafo 1 como hijo del elemento Div
-            elemDiv.appendChild(elemParrafo1);
-            //Añadimos el nodo párrafo 2 como hijo del elemento Div
-            elemDiv.appendChild(elemParrafo2);
-            //Añadimos el nodo párrafo 3 como hijo del elemento Div
-            elemDiv.appendChild(elemParrafo3);
-            //Añadimos el elemento Div como hijo del documento
-            var divMostrar = document.getElementById("parrafos");
-            divMostrar.appendChild(elemDiv);
-            //Le ponemos una clase fondo blanco a los parrafos dle divMostrar
-            var parraf = divMostrar.getElementsByTagName("p");
-            for (var i = 0; i < parraf.length; i++) {
-                parraf[i].setAttribute("class", "bg-white");
-            }
-        }
-    </script>
+</style>
 </head>
-
 <body>
+<h1>Párrafos nuevos</h1>
+<button id="crear">Crear bloque</button>
+<div id="zona"></div>
+<script>
+const textos = [
+  'Este bloque no existía al cargar la página.',
+  'Cada párrafo se crea con createElement y se añade con append.',
+  'Si pulsas otra vez, se añade un bloque nuevo debajo.'
+];
+let bloques = 0;
 
-    <div class="container">
-        <div class="row">
-            <div class="cabecera col-12 bg-warning">
-                <h2>Ejercicio 5 - UD6</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="enunciado col-12 bg-primary">
-                <h3>Enunciado</h3>
-                <p class="bg-white">Crea un “div” con un contenido de varios párrafos cuando el usuario haga click en un botón.</p>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="principal col-12 bg-warning">
-                <h3>Botones</h3>
-                <button type="button" class="btn btn-danger float-left" onclick="generaDiv()">Crear un Div con varios párrafos</button>
-                <button type="button" class="btn btn-dark float-right" onclick="location.reload()">Recargar página</button>
-            </div>
-        </div>
-
-        <div class="row">
-            <div id="parrafos" class="principal col-12 bg-warning">
-                <h3>Párrafos</h3>
-            </div>
-        </div>
-        <div class="row">
-            <div class="pie col-12 bg-primary">
-                <h2>Pie de página</h2>
-            </div>
-        </div>
-    </div>
+document.getElementById('crear').addEventListener('click', () => {
+  bloques++;
+  const div = document.createElement('div');
+  div.className = 'resultado';
+  const titulo = document.createElement('strong');
+  titulo.textContent = 'Bloque ' + bloques;
+  div.append(titulo);
+  for (const texto of textos) {
+    const p = document.createElement('p');
+    p.textContent = texto;
+    div.append(p);
+  }
+  document.getElementById('zona').append(div);
+});
+</script>
 </body>
-
 </html>

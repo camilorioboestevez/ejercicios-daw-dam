@@ -1,57 +1,35 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 7</title>
-<script>
-// JavaScript Documentfunction masiva(precio,iva){
+<title>IVA por defecto</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-
-function masiva(precio,iva){
-    if(iva==undefined){  //tambien con (typeof iva == 'undefined');
-		iva = 10;	
-	}
-	
-	// Otra forma sería                     iva = iva || 1.10;
-	
-	var salida = (precio + precio*iva/100);
-	
-	salida = salida.toFixed(2);
-	return salida;
-	
-}
-/*TAMBIÉN SE PUEDE HACER ASI
-
-function masiva(precio,iva='1.10'){
-	var salida = (precio*iva);
-	salida = salida.toFixed(2);
-	return salida;
-	
-}
-*/
-</script>
+</style>
 </head>
-<!--7) Modifica la función anterior de forma que si no se envía el segundo parámetro a la misma, el valor por
-defecto del iva sea del 10%.-->
-
-	<script>
-
-		var precio = Number(prompt("Introduce el precio"));
-		var iva = Number(prompt("Introduce el iva"));
-		
-		if(iva > 0){
-			var resultado = masiva(precio,iva);
-		}
-		else{
-			var resultado = masiva(precio);
-		}
-		
-		document.write("Precio Sin Iva: "+precio);
-
-		document.write("<br>Precio Más Iva: "+resultado);
-
-	</script>
-
 <body>
+<h1>Parámetro por defecto</h1>
+<div id="resultado" class="resultado"></div>
+<script>
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+
+// Si la llamada no incluye el segundo argumento, iva vale 10
+function conIva(precio, iva = 10) {
+  return Math.round(precio * (1 + iva / 100) * 100) / 100;
+}
+
+mostrar('conIva(100)     → ' + conIva(100));
+mostrar('conIva(100, 21) → ' + conIva(100, 21));
+mostrar('conIva(100, 4)  → ' + conIva(100, 4));
+</script>
 </body>
 </html>

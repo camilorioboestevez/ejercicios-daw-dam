@@ -1,44 +1,38 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 16</title>
-<script>
-// JavaScript Document
+<title>Redondear a dos decimales</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-function dosdec(num){
-	
-	var salida = num.toFixed(2);
-	return salida;
-}
-
-
-function masiva(precio,iva){
-    var temp = (precio + precio*iva/100);
-    var devolver = dosdec(temp);
-    return devolver;
-}
-</script>
+</style>
 </head>
-
 <body>
+<h1>Reutilizar funciones</h1>
+<div id="resultado" class="resultado"></div>
+<script>
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
 
-	<script>
-		
-		/*16) Realiza una función que reciba un número – que puede contener decimales – y lo devuelva con 2
-decimales. Reescribe la función del ejercicio 6 utilizando esta nueva función.*/
-	
-		var precio = Number(prompt("Introduce un número con decimales"));
-		
-		var iva = Number(prompt("Introduce el Iva"));
-		
-		var resultado = masiva(precio,iva);
-		
-		document.write("Precio Sin Iva: "+precio+"<br>Precio Con Iva: " +resultado);
-	
-	
-	
-	</script>
+function dosDecimales(numero) {
+  return Math.round(numero * 100) / 100;
+}
 
+function conIva(precio, iva) {
+  return dosDecimales(precio * (1 + iva / 100));
+}
+
+mostrar('dosDecimales(3.14159) → ' + dosDecimales(3.14159));
+mostrar('dosDecimales(1.005)   → ' + dosDecimales(1.005) + '  (los decimales en binario no son exactos)');
+mostrar('conIva(19.99, 21)     → ' + conIva(19.99, 21));
+</script>
 </body>
 </html>

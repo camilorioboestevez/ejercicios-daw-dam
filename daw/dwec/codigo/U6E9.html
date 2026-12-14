@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mover elementos entre dos listas</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
+</head>
+<body>
+<h1>Elige tus asignaturas</h1>
+<div style="display:flex;gap:1rem;align-items:center">
+  <select id="origen" multiple size="8">
+    <option>DWEC</option><option>DWES</option><option>DIW</option><option>DAW</option>
+    <option>EIE</option><option>FOL</option><option>Bases de datos</option><option>Programación</option>
+  </select>
+  <div style="display:flex;flex-direction:column">
+    <button id="uno" title="Pasar los seleccionados">&gt;</button>
+    <button id="todos" title="Pasar todos">&gt;&gt;</button>
+    <button id="volver" title="Devolver los seleccionados">&lt;</button>
+    <button id="volverTodos" title="Devolver todos">&lt;&lt;</button>
+  </div>
+  <select id="destino" multiple size="8"></select>
+</div>
+<script>
+const origen = document.getElementById('origen');
+const destino = document.getElementById('destino');
+
+// Mover un option a otra lista lo quita de la primera automáticamente
+function mover(desde, hasta, soloSeleccionados) {
+  const opciones = soloSeleccionados ? [...desde.selectedOptions] : [...desde.options];
+  for (const op of opciones) {
+    op.selected = false;
+    hasta.append(op);
+  }
+}
+
+document.getElementById('uno').addEventListener('click', () => mover(origen, destino, true));
+document.getElementById('todos').addEventListener('click', () => mover(origen, destino, false));
+document.getElementById('volver').addEventListener('click', () => mover(destino, origen, true));
+document.getElementById('volverTodos').addEventListener('click', () => mover(destino, origen, false));
+
+// Doble clic en una opción también la mueve
+origen.addEventListener('dblclick', () => mover(origen, destino, true));
+destino.addEventListener('dblclick', () => mover(destino, origen, true));
+</script>
+</body>
+</html>

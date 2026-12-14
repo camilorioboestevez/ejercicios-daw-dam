@@ -1,129 +1,53 @@
-<!-- 6) Crea un formulario con, entre otros, un campo teléfono y un botón de añadir (+) al final del mismo.
-Cuando el usuario haga click en ese botón, crea otro campo teléfono a continuación del anterior y antes del
-botón (+). El usuario podrá añadir tantos teléfonos como desee. -->
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <title>Ejercicio 6 - Tema 6</title>
-    <style>
-        .cabecera,
-        .principal,
-        .enunciado,
-        .pie {
-            padding: 20px;
-            margin-top: 20px;
-        }
+<meta charset="utf-8">
+<title>Añadir campos de teléfono</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-        .separa {
-            margin: 5px;
-        }
-    </style>
-    <script>
-        //Función validar que se ejecutará al pulsar Enviar
-        function validar() {
-            alert("validando");
-            //Aquí iría el código de validación
-            return false;
-        }
-        //Inicializa el contador para el número del campo
-        var cont = 2;
-
-        //Función que se ejecuta al pulsar Añadir
-        function masTel() {
-            //Crea un elemento input
-            var campo = document.createElement("input");
-            //Guarda la celda donde está el input telefono
-            var celdaTel = document.getElementById("telefonos");
-            //Pone el nuevo input en esa celda
-            celdaTel.appendChild(campo);
-            //Añade atributos al input creado
-            campo.setAttribute("type", "number");
-            campo.setAttribute("name", "telefono" + cont);
-            campo.setAttribute("placeholder", "telefono " + cont);
-            campo.setAttribute("class", "separa");
-            cont++
-        }
-    </script>
+</style>
 </head>
-
 <body>
+<h1>Contacto</h1>
+<form id="form">
+  <p><label>Nombre <input name="nombre" required></label></p>
+  <div id="telefonos">
+    <p><label>Teléfono 1 <input type="tel" name="telefono[]"></label></p>
+  </div>
+  <button type="button" id="mas" title="Añadir otro teléfono">+</button>
+  <button type="submit">Enviar</button>
+</form>
+<div id="resultado" class="resultado"></div>
+<script>
+const contenedor = document.getElementById('telefonos');
 
-    <div class="container">
+document.getElementById('mas').addEventListener('click', () => {
+  const numero = contenedor.querySelectorAll('input').length + 1;
+  const p = document.createElement('p');
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'tel';
+  input.name = 'telefono[]';
+  label.append('Teléfono ' + numero + ' ', input);
+  p.append(label);
+  contenedor.append(p);   // queda justo antes del botón +, que está fuera del contenedor
+  input.focus();
+});
 
-        <div class="row">
-            <div class="cabecera col-12 bg-warning">
-                <h2>Ejercicio 6 - UD6</h2>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="enunciado col-12 bg-primary">
-                <h3>Enunciado</h3>
-                <p class="bg-white">Crea un formulario con, entre otros, un campo teléfono y un botón de añadir (+) al final del mismo. Cuando
-                    el usuario haga click en ese botón, crea otro campo teléfono a continuación del anterior y antes del
-                    botón (+). El usuario podrá añadir tantos teléfonos como desee.</p>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="principal bg-success col-12">
-                <h3>Formulario</h3>
-                <form id="formu" action="enviado.html" method="get" onsubmit="return validar()">
-                    <table class="table table-responsive">
-                        <tr>
-                            <td class="titulo">Nombre</td>
-                            <td colspan="2">
-                                <input id="nom" type="text" name="nombre" placeholder="Nombre">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="titulo">Edad</td>
-                            <td colspan="2">
-                                <input id="anos" type="text" name="edad" placeholder="Edad">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="titulo">Teléfono</td>
-                            <td id="telefonos" colspan="2">
-                                <input id="telf" type="number" name="telefono1" placeholder="telefono 1">
-                            </td>
-                            <td>
-                                <button type="button" onclick="masTel()" class="btn-danger">Añadir</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="titulo">Sexo</td>
-                            <td>
-                                <select id="sex" name="sexo">
-                                    <option value="1">Hombre</option>
-                                    <option value="2">Mujer</option>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="3">
-                                <input class="float-right" type="submit" name="enviar" value="Enviar">
-                            </td>
-                        </tr>
-                    </table>
-                </form>
-                <button type="button" class="btn btn-dark float-right" onclick="location.reload()">Recargar página</button>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="pie col-12 bg-primary">
-                <h2>Pie de página</h2>
-            </div>
-        </div>
-        
-    </div>
-
+// En lugar de enviar, mostramos lo que se mandaría
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const datos = new FormData(e.target);
+  const tels = datos.getAll('telefono[]').filter(t => t.trim() !== '');
+  document.getElementById('resultado').textContent =
+    'Nombre: ' + datos.get('nombre') + '\nTeléfonos: ' + (tels.join(', ') || 'ninguno');
+});
+</script>
 </body>
-
 </html>

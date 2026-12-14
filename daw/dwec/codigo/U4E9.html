@@ -1,48 +1,39 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 9</title>
-<script>
-// JavaScript Document
-function parentesis(cadena){
-	var salida="";
-	var car="";
-	var concat = false;
-	
-	for(var i=0;i<cadena.length;i++){
-		
-		car = cadena.charAt(i);
-		
-		if(car == ")"){
-			concat = false;
-		}
-		
-		if(concat){
-			salida = salida + car;
-		}
-		
-		if(car == "("){
-			concat = true;
-		}
-	}
-	return salida;
-}
-</script>
+<title>Texto entre paréntesis</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-<!--9) Crea una función que reciba como parámetro una cadena, que puede contener paréntesis, y devuelva el
-texto que se encuentra entre los paréntesis (). Si no existen paréntesis devolverá “”..-->
-
-	<script>
-
-			var cadena = prompt("Intruduce un texto con algo entre paréntesis");
-		
-			var resultado = parentesis(cadena);
-			
-			document.write(resultado);
-		
-	</script>
-
 <body>
+<h1>Entre paréntesis</h1>
+<input id="texto" size="40" value="Madrid (capital de España)"> <button id="buscar">Buscar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+
+function entreParentesis(texto) {
+  const inicio = texto.indexOf('(');
+  const fin = texto.indexOf(')', inicio + 1);
+  if (inicio === -1 || fin === -1) return '';
+  return texto.slice(inicio + 1, fin);
+}
+
+document.getElementById('buscar').addEventListener('click', () => {
+  const r = entreParentesis(document.getElementById('texto').value);
+  mostrar(r ? 'Encontrado: "' + r + '"' : 'No hay texto entre paréntesis');
+});
+</script>
 </body>
 </html>

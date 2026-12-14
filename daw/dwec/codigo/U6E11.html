@@ -1,126 +1,45 @@
-<!-- 7) Crea una tabla de forma dinámica de 10x5 filas cuando el usuario haga click en un botón.-->
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <title>Ejercicio 11 - Tema 6</title>
-    <style>
-        .cabecera,
-        .principal,
-        .enunciado,
-        .pie {
-            padding: 20px;
-            margin-top: 20px;
-        }
+<meta charset="utf-8">
+<title>Crear opciones de una lista desplegable</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
 
-        .separa {
-            margin: 5px;
-        }
-    </style>
-    <script>
-        window.onload = pulsaBoton;
-
-        function pulsaBoton() {
-            document.getElementById("crearTodo").onclick = crear;
-        }
-
-
-        function crear() {
-            //Guarda el formulario en una variable
-            var formulario = document.getElementById("formu");
-            //Guarda el array de inputs en inputs
-            var inputs = formulario.getElementsByTagName("input");
-            //Guarda el valor de los dos inputs
-            var texto = inputs[0].value;
-            var valor = inputs[1].value;
-            //Crea un elemento input
-            var radio1 = document.createElement("input");
-            //Le pone un atributo type="checkbox"
-            radio1.setAttribute("type", "checkbox");
-            //Le pone otro atributo type="valor del inputs[1]"
-            radio1.setAttribute("value", valor);
-            //Guarda la tabla en una variable
-            var tabla = document.getElementById("tablaformu");
-            //Crea un elemento tr
-            var fila = document.createElement("tr");
-            //Crea un elemento td
-            var celda = document.createElement("td");
-            //Crea otro td celda2
-            var celda2 = document.createElement("td");
-            //Pone el td celda como hijo del tr fila
-            fila.appendChild(celda);
-            //Pone el td celda2 como hijo del tr fila
-            fila.appendChild(celda2);
-            //Pone el input radio1 como hijo del td celda
-            celda.appendChild(radio1);
-            //Crea un nodo de texto textotd con el texto de inputs[0]
-            var textotd = document.createTextNode(texto);
-            //Pone el nodo de texto textotd como hijo del td celda2
-            celda2.appendChild(textotd);
-            //Pone el tr fila como hijo de tabla
-            tabla.appendChild(fila);
-        }
-    </script>
+</style>
 </head>
-
 <body>
+<h1>Nueva opción</h1>
+<p><label>Valor interno <input id="valor" placeholder="por ejemplo, es"></label></p>
+<p><label>Texto visible <input id="texto" placeholder="por ejemplo, España"></label></p>
+<button id="crear">Crear</button>
+<p><label>Lista: <select id="lista"><option value="">— elige —</option></select></label></p>
+<div id="resultado" class="resultado"></div>
+<script>
+const valor = document.getElementById('valor');
+const texto = document.getElementById('texto');
+const lista = document.getElementById('lista');
 
-    <div class="container">
-        <div class="row">
-            <div class="cabecera col-12 bg-warning">
-                <h2>Ejercicio 11 - UD6</h2>
-            </div>
-        </div>
+document.getElementById('crear').addEventListener('click', () => {
+  if (!valor.value.trim() || !texto.value.trim()) {
+    alert('Rellena el valor y el texto');
+    return;
+  }
+  // El constructor Option recibe primero el texto y después el value
+  lista.add(new Option(texto.value.trim(), valor.value.trim()));
+  valor.value = texto.value = '';
+  valor.focus();
+});
 
-        <div class="row">
-            <div class="enunciado col-12 bg-primary">
-                <h3>Enunciado</h3>
-                <p class="bg-white">Crea dos input de texto para que el usuario pueda introducir dos valores y al pulsar el botón “crear” se
-                    cree un checkbox con el valor interno ( “value” ) indicado y que muestre el texto indicado en “valor”.
-                    Algo como lo siguiente :</p>
-                
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="principal bg-success col-12">
-                <h3>Formulario</h3>
-                <form id="formu">
-                    <table id="tablaformu">
-                        <tr>
-                            <td>Valor</td>
-                            <td>
-                                <input type="text" name="texto">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Valor interno</td>
-                            <td>
-                                <input type="text" name="interno">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">
-                                <button id="crearTodo" class="btn-danger" type="button">Crear</button>
-                            </td>
-                        </tr>
-
-                    </table>
-                </form>
-                <button type="button" class="btn btn-dark float-right" onclick="location.reload()">Recargar página</button>
-            </div>
-        </div>
-        <div class="row">
-            <div class="pie col-12 bg-primary">
-                <h2>Pie de página</h2>
-            </div>
-        </div>
-    </div>
-
+lista.addEventListener('change', () => {
+  const op = lista.selectedOptions[0];
+  document.getElementById('resultado').textContent = op.value ? 'value = "' + op.value + '", texto = "' + op.text + '"' : '';
+});
+</script>
 </body>
-
 </html>

@@ -1,32 +1,39 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ejercicio 6</title>
-<script>
-function masiva(precio,iva){
-    var salida = (precio + precio*iva/100);
-    salida = salida.toFixed(2);
-    return salida;
-}
-</script>
+<title>Precio con el IVA indicado</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-<!--6) Crea una función que reciba dos parámetros, precio e iva, y devuelva el precio con el iva indicado. Deberá
-devolver el resultado con 2 decimales.-->
-
-	<script>
-
-		var precio = Number(prompt("Introduce el precio"));
-		var iva = 21;
-		
-		var resultado = masiva(precio,iva);
-
-		document.write("Precio Sin Iva: "+precio);
-
-		document.write("<br>Precio Más Iva: "+resultado);
-
-	</script>
-
 <body>
+<h1>Precio con IVA</h1>
+<label>Precio <input id="precio" type="number" step="0.01" value="50"></label>
+<label>IVA % <input id="iva" type="number" value="10"></label>
+<button id="calcular">Calcular</button>
+<div id="resultado" class="resultado"></div>
+<script>
+// Escribe una línea en el recuadro de resultados
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+
+function conIva(precio, iva) {
+  return Math.round(precio * (1 + iva / 100) * 100) / 100;
+}
+
+document.getElementById('calcular').addEventListener('click', () => {
+  const precio = Number(document.getElementById('precio').value);
+  const iva = Number(document.getElementById('iva').value);
+  mostrar(precio + ' € con ' + iva + ' % de IVA = ' + conIva(precio, iva).toFixed(2) + ' €');
+});
+</script>
 </body>
 </html>
