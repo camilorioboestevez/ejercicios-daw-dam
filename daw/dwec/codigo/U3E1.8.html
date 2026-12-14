@@ -1,38 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E1.8</title>
-    <meta charset="utf-8" />
-    <style>
-    </style>
+<meta charset="utf-8">
+<title>Tres aleatorios distintos</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Tres bolas</h1><button id='go'>Sacar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-        var i = 0;
-        var num;
-        var uno = 0;
-        var dos = 0;
-        var tres = 0;
-        do {
-            num = Math.floor((Math.random() * 49) + 1);
-            if ((num != uno) && (num != dos) && (num != 3)) {
-                document.write(num + "<br>");
-                i++;
-                if (i == 1) {
-                    uno = num;
-                }
-                if (i == 2) {
-                    dos = num;
-                }
-                if (i == 3) {
-                    tres = num;
-                }
-            }
-        } while (i < 3);
-    </script>
+const bola = () => Math.floor(Math.random() * 49) + 1;
+
+document.getElementById('go').addEventListener('click', () => {
+  const a = bola();
+  let b = bola();
+  while (b === a) b = bola();                 // repetimos hasta que sea distinto
+  let c = bola();
+  while (c === a || c === b) c = bola();
+  mostrar(a + ', ' + b + ', ' + c);
+});
+</script>
 </body>
-
 </html>

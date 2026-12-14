@@ -1,73 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E1.5</title>
-    <meta charset="utf-8" />
-    <style>
-    </style>
+<meta charset="utf-8">
+<title>Sumar días a una fecha</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Dentro de 30, 60 y 90 días</h1>
+<input id="f" type="date" value="2026-12-15"> <button id="go">Calcular</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-
-        var ano = Number(prompt("Año:"));
-        var mes = Number(prompt("Mes"));
-        var dia = Number(prompt("Día"));
-
-        mes--;  //Restamos 1 para colocar el mes exacto en el objeto Date.
-        var fecha = new Date(ano, mes, dia);   //Crea objeto fecha de la fecha introducida.
-
-
-        document.write("Fecha Actual: ");
-        if (fecha.getDate() < 10) { //Añadir un cero cuando el dia es menor que diez.
-            document.write("0" + fecha.getDate());
-        } else {
-            document.write(fecha.getDate());
-        }
-        document.write("/");
-        if (fecha.getMonth() < 9) {    //Añadir un cero cuando el mes es menor que 9+1.
-            document.write("0" + (fecha.getMonth() + 1)); //Para mostrar el mes sumarle 1.
-        } else {
-            document.write(fecha.getMonth() + 1);   //Sumamos 1 para que ponga el mes correcto.
-        }
-        document.write("/" + fecha.getFullYear() + ".<br>");
-
-
-
-        var i;
-        var j;
-        var plazo = 30; //Variable para sacar 30, 60 y 90.
-
-        for (i = 0; i < 3; i++) {   //Bucle para las otras tres fechas.
-
-            document.write("Fecha a " + plazo + " días: ");
-            fecha.setMonth(fecha.getMonth() + 1); //Se suma un mes a la fecha.
-
-            if (fecha.getDate() < 10) { //Poner un cero delante en los dias menores de 10.
-
-                document.write("0" + fecha.getDate());
-            } else {
-
-                document.write(fecha.getDate());
-            }
-            document.write("/");
-
-            if (fecha.getMonth() < 9) {    //Poner un cero delante a los meses menores de 9+1;
-
-                document.write("0" + (fecha.getMonth() + 1));   //Sumamos 1 para que ponga el mes correcto.
-            } else {
-
-                document.write(fecha.getMonth() + 1);
-            }
-
-            document.write("/" + fecha.getFullYear() + ".<br>");
-            plazo += 30;
-        }
-
-
-    </script>
+document.getElementById('go').addEventListener('click', () => {
+  limpiar();
+  const [a, m, d] = document.getElementById('f').value.split('-').map(Number);
+  for (const dias of [30, 60, 90]) {
+    // Date ajusta solo los desbordamientos: el día 45 de enero pasa a ser 14 de febrero
+    const nueva = new Date(a, m - 1, d + dias);
+    mostrar('+' + dias + ' días: ' + nueva.toLocaleDateString('es-ES'));
+  }
+});
+</script>
 </body>
-
 </html>

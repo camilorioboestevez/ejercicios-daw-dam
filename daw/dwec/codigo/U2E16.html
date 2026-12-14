@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Adivinar un número</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
+</head>
+<body>
+<h1>Adivina el número</h1>
+<button id="v1">Versión 1: adivina el ordenador</button>
+<button id="v2">Versión 2: adivinas tú</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
+
+// Versión 1: búsqueda binaria. Cada pregunta descarta la mitad de los números posibles,
+// así que en 10 intentos como máximo encuentra cualquier número del 1 al 1000
+document.getElementById('v1').addEventListener('click', () => {
+  limpiar();
+  alert('Piensa un número del 1 al 1000');
+  let min = 1, max = 1000, intentos = 0;
+  while (min <= max) {
+    const propuesta = Math.floor((min + max) / 2);
+    intentos++;
+    const r = prompt('¿Es el ' + propuesta + '? Escribe "=" si acierto, "+" si es mayor o "-" si es menor');
+    if (r === null) return mostrar('Juego cancelado');
+    if (r.trim() === '=') return mostrar('¡Lo he adivinado en ' + intentos + ' intentos! Era el ' + propuesta);
+    if (r.trim() === '+') min = propuesta + 1;
+    else if (r.trim() === '-') max = propuesta - 1;
+    else { intentos--; alert('Responde con =, + o -'); }
+  }
+  mostrar('Las respuestas no cuadran: ningún número cumple todas las pistas');
+});
+
+// Versión 2: el ordenador piensa y el usuario adivina
+document.getElementById('v2').addEventListener('click', () => {
+  limpiar();
+  const secreto = Math.floor(Math.random() * 1000) + 1;
+  let intentos = 0;
+  while (true) {
+    const entrada = prompt('Adivina el número del 1 al 1000');
+    if (entrada === null) return mostrar('Juego cancelado. Era el ' + secreto);
+    const n = Number(entrada);
+    if (!Number.isInteger(n)) { alert('Escribe un número entero'); continue; }
+    intentos++;
+    if (n === secreto) return mostrar('¡Acertaste en ' + intentos + ' intentos!');
+    alert(n < secreto ? 'Mi número es mayor' : 'Mi número es menor');
+  }
+});
+</script>
+</body>
+</html>

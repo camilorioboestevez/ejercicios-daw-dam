@@ -1,39 +1,44 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E1.6</title>
-    <meta charset="utf-8" />
-    <style>
-    </style>
+<meta charset="utf-8">
+<title>El de más edad</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>¿Quién es el mayor?</h1>
+<p><input id="n1" value="Ana"> <input id="e1" type="number" value="31"></p>
+<p><input id="n2" value="Luis"> <input id="e2" type="number" value="45"></p>
+<p><input id="n3" value="Marta"> <input id="e3" type="number" value="28"></p>
+<button id="go">Comprobar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-
-        var nombre1 = prompt("Nombre 1:");
-        var edad1 = Number(prompt("Edad 1:"));
-
-        var nombre2 = prompt("Nombre 2:");
-        var edad2 = Number(prompt("Edad 2:"));
-
-        var nombre3 = prompt("Nombre 3:");
-        var edad3 = Number(prompt("Edad 3:"));
-
-        //Función max() devuelve el mayor de los argumentos pasados.
-        var maximo = Math.max(edad1, edad2, edad3);
-
-        if (maximo == edad1) {
-            document.write("El mayor es: " + nombre1);
-        }
-        if (maximo == edad2) {
-            document.write("El mayor es: " + nombre2);
-        }
-        if (maximo == edad3) {
-            document.write("El mayor es: " + nombre3);
-        }
-    </script>
+document.getElementById('go').addEventListener('click', () => {
+  let nombreMayor = '', edadMayor = -Infinity;
+  for (let i = 1; i <= 3; i++) {
+    const edad = Number(document.getElementById('e' + i).value);
+    if (edad > edadMayor) {
+      edadMayor = edad;
+      nombreMayor = document.getElementById('n' + i).value;
+    }
+  }
+  mostrar('El mayor es ' + nombreMayor + ', con ' + edadMayor + ' años');
+});
+</script>
 </body>
-
 </html>

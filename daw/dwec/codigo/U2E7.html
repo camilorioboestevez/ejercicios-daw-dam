@@ -1,26 +1,44 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-        <title>U2E7</title>
-        <meta charset="utf-8" />
+<meta charset="utf-8">
+<title>Sumar hasta cancelar</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Suma</h1><button id='go'>Empezar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-        <script>
-                var resultado = "";
-                do {
-                        var cadena = prompt("Introduce una cadena");
-                        if (resultado == "") {
-                                resultado = resultado + cadena;
-                        }
-                        else {
-                                resultado = resultado + "-" + cadena;
-                        }
-                } while (confirm("Desea seguir?"));
-                document.write(resultado);
-        </script>
+document.getElementById('go').addEventListener('click', () => {
+  let suma = 0, cantidad = 0;
+  let entrada = prompt('Número (Cancelar para terminar)');
+  while (entrada !== null) {
+    const n = Number(entrada.replace(',', '.'));
+    if (entrada.trim() === '' || Number.isNaN(n)) {
+      alert('"' + entrada + '" no es un número');
+    } else {
+      suma += n;
+      cantidad++;
+    }
+    entrada = prompt('Número (Cancelar para terminar)');
+  }
+  mostrar('Has sumado ' + cantidad + ' números. Total: ' + suma);
+});
+</script>
 </body>
-
 </html>

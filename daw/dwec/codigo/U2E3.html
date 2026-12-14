@@ -1,33 +1,47 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-	<title>U2E3</title>
-	<meta charset="utf-8" />
+<meta charset="utf-8">
+<title>Saludo según la hora</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Saludo</h1><button id='go'>Empezar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-	<script>
-		i = 0;
-		do {
-			i = 0;
-			var hora = prompt("Introduce una hora");
-			if (Number(hora) == hora) {
-				if (hora >= 0 && hora < 24) {
-					(hora <= 12) ? document.write("Buenos dias") : document.write("Buenas tardes");
-				}
-				else {
-					alert("Error en la hora");
-					i = 1;
-				}
-			}
-			else {
-				alert("Introduce un numero valido");
-				i = 1;
-			}
-		} while (i == 1);
-	</script>
+// Pide un número con prompt hasta que sea válido. Devuelve null si se cancela
+function pedirNumero(mensaje) {
+  while (true) {
+    const entrada = prompt(mensaje);
+    if (entrada === null) return null;
+    const n = Number(entrada.replace(',', '.'));
+    if (entrada.trim() !== '' && !Number.isNaN(n)) return n;
+    alert('"' + entrada + '" no es un número. Inténtalo de nuevo.');
+  }
+}
+
+document.getElementById('go').addEventListener('click', () => {
+  const hora = pedirNumero('Hora (0 a 23)');
+  if (hora === null) return mostrar('Cancelado');
+  if (!Number.isInteger(hora) || hora < 0 || hora > 23) return mostrar(hora + ' no es una hora entre 0 y 23');
+  // condición ? valor si se cumple : valor si no
+  mostrar(hora + ' h → ' + (hora <= 12 ? 'Buenos días' : 'Buenas tardes'));
+});
+</script>
 </body>
-
 </html>

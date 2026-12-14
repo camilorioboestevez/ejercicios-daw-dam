@@ -1,81 +1,40 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E1.4</title>
-    <meta charset="utf-8" />
-    <style>
-    </style>
+<meta charset="utf-8">
+<title>Días vividos</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Días de vida</h1>
+<label>Fecha de nacimiento <input id="f" type="date" value="2000-01-01"></label> <button id="go">Calcular</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-
-//NOTA: El mes se pide en texto. Si se pidiese en número habría que restarle 1 antes de operar.
-
-        var ano = prompt("Año de nacimiento:");
-        var mes = prompt("Mes de nacimiento");
-        var dia = prompt("Día de nacimiento");
-        mes = mes.toUpperCase();    //Pone el texto en mayúsculas.
-        var mesnum;
-        switch (mes) {  //Algoritmo para saber el num del mes.
-            case "ENERO":
-                mesnum = 0;
-                break;
-            case "FEBRERO":
-                mesnum = 1;
-                break;
-            case "MARZO":
-                mesnum = 2;
-                break;
-            case "ABRIL":
-                mesnum = 3;
-                break;
-            case "MAYO":
-                mesnum = 4;
-                break;
-            case "JUNIO":
-                mesnum = 5;
-                break;
-            case "JULIO":
-                mesnum = 6;
-                break;
-            case "AGOSTO":
-                mesnum = 7;
-                break;
-            case "SEPTIEMBRE":
-                mesnum = 8;
-                break;
-            case "OCTUBRE":
-                mesnum = 9;
-                break;
-            case "NOVIEMBRE":
-                mesnum = 10;
-                break;
-            case "DICIEMBRE":
-                mesnum = 11;
-                break;
-        }
-
-        var fechahoy = new Date(); //Crea un objeto fecha con la fecha de hoy.
-        var miliseghoy = fechahoy.getTime();    //Calcula milisegundos hasta fechahoy.
-
-        var fecha = new Date(ano, mesnum, dia);   //Crea objeto fecha de la fecha introducida.
-        var miliseg = fecha.getTime();  //Calcula milisegundos hasta fecha.
-
-        var dif = miliseghoy - miliseg; //Calcula la diferencia en miliseg entre las dos fechas.
-
-        //Operación: milisegundos/1000, /60, /60, /24 resultado: días.
-        var totdias = dif / 1000;
-        totdias = totdias / 60;
-        totdias = totdias / 60;
-        totdias = totdias / 24;
-        totdias = Math.floor(totdias);   //floor() devuelve el num entero inferior.
-
-        document.write("Tienes " + totdias + " de vida.");
-
-    </script>
+document.getElementById('go').addEventListener('click', () => {
+  const valor = document.getElementById('f').value;
+  if (!valor) return mostrar('Elige una fecha');
+  const [a, m, d] = valor.split('-').map(Number);
+  const nacimiento = new Date(a, m - 1, d);
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const dias = Math.round((hoy - nacimiento) / 86400000);   // 86.400.000 ms tiene un día
+  mostrar(dias >= 0 ? 'Tienes ' + dias + ' días de vida.' : 'Esa fecha todavía no ha llegado');
+});
+</script>
 </body>
-
 </html>

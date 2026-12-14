@@ -1,55 +1,58 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-	<title>U2E4</title>
-	<meta charset="utf-8" />
+<meta charset="utf-8">
+<title>Nota en texto</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Calificaciones</h1><button id='go'>Empezar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-	<script>
-		do {
-			var nota = prompt("Introduce tu nota");
+// Pide un número con prompt hasta que sea válido. Devuelve null si se cancela
+function pedirNumero(mensaje) {
+  while (true) {
+    const entrada = prompt(mensaje);
+    if (entrada === null) return null;
+    const n = Number(entrada.replace(',', '.'));
+    if (entrada.trim() !== '' && !Number.isNaN(n)) return n;
+    alert('"' + entrada + '" no es un número. Inténtalo de nuevo.');
+  }
+}
 
-			if (Number(nota) == nota) {
+function notaEnTexto(nota) {
+  if (nota < 0 || nota > 10) return 'fuera de rango';
+  if (nota < 3) return 'muy deficiente';
+  if (nota < 5) return 'insuficiente';
+  if (nota < 6) return 'suficiente';
+  if (nota < 7) return 'bien';
+  if (nota < 9) return 'notable';
+  return 'sobresaliente';
+}
 
-				if (nota > 0 && nota <= 10) {
-					if (nota < 3) {
-						alert("Muy deficiente");
-					}
-					else if (nota < 5) {
-						alert("Insuficiete");
-					}
-					else if (nota < 6) {
-						alert("Suficiente");
-					}
-					else if (nota < 7) {
-						alert("Bien");
-					}
-					else if (nota < 9) {
-						alert("Notable"); 5
-					}
-					else if (nota >= 9) {
-						alert("Sobresaliente");
-					}
-				}
-
-				else {
-					alert("Nota erronea");
-				}
-			}
-
-			else {
-
-				if (nota != undefined) {	//No es Undefined cuando se pulsa aceptar.
-					alert("Introduce un numero valido");
-				}
-			}
-
-		} while (nota != undefined);	//Undefined es cuando se pulsa Cancelar.
-
-	</script>
+document.getElementById('go').addEventListener('click', () => {
+  do {
+    const nota = pedirNumero('Nota de 0 a 10');
+    if (nota === null) break;
+    mostrar(nota + ' → ' + notaEnTexto(nota));
+  } while (confirm('¿Otra nota?'));
+  mostrar('Fin');
+});
+</script>
 </body>
-
 </html>

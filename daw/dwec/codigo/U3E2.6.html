@@ -1,24 +1,40 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E2.6</title>
-    <meta charset="utf-8" />
-    <style>
-    </style>
+<meta charset="utf-8">
+<title>Una ventana que cambia a la otra</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Ventana principal</h1><p>En 10 segundos se abrirá otra ventana.</p>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-
-        //Funciona en Firefox y Edge. En Chrome y Opera no funciona.
-        setTimeout(function () {
-            alert("Ventana abierta");
-            var ventana = window.open("U3E2.6Ventana.inc.php", "Ventana Nueva", "width=300 height=300");
-        }, 10000);
-
-    </script>
+setTimeout(() => {
+  const v = window.open('', 'segunda', 'width=320,height=200');
+  if (!v) return mostrar('El navegador ha bloqueado la ventana emergente');
+  v.document.body.textContent = 'Soy la segunda ventana. En 20 s cambiaré el fondo de la primera.';
+  // window.opener, desde la segunda ventana, es la ventana que la abrió
+  v.setTimeout(() => {
+    v.opener.document.body.style.background = '#fde68a';
+    v.document.body.textContent = 'Hecho: he cambiado el color de la ventana principal.';
+  }, 20000);
+  mostrar('Segunda ventana abierta');
+}, 10000);
+</script>
 </body>
-
 </html>

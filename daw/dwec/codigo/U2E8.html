@@ -1,29 +1,53 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U2E8</title>
-    <meta charset="utf-8" />
+<meta charset="utf-8">
+<title>Letra del NIF</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Letra del NIF</h1><button id='go'>Empezar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-        var suma = 0;
-        do {
-            var numero = prompt("Introduce un numero");
-            if (Number(numero) == numero) {
-                numero = Number(numero);
-                suma = suma + numero;
-            }
-            else {
-                if (numero != undefined) {
-                    alert(numero + " No es un numero");
-                }
-            }
-        } while (numero != undefined);
-        document.write(suma);
-    </script>
+// Pide un número con prompt hasta que sea válido. Devuelve null si se cancela
+function pedirNumero(mensaje) {
+  while (true) {
+    const entrada = prompt(mensaje);
+    if (entrada === null) return null;
+    const n = Number(entrada.replace(',', '.'));
+    if (entrada.trim() !== '' && !Number.isNaN(n)) return n;
+    alert('"' + entrada + '" no es un número. Inténtalo de nuevo.');
+  }
+}
+
+const LETRAS = 'TRWAGMYFPDXBNJZSQVHLCKE';
+
+document.getElementById('go').addEventListener('click', () => {
+  do {
+    const numero = pedirNumero('Número de DNI, sin letra');
+    if (numero === null) break;
+    if (!Number.isInteger(numero) || numero < 0 || numero > 99999999) {
+      mostrar(numero + ' no es un número de DNI válido');
+    } else {
+      mostrar(String(numero).padStart(8, '0') + '-' + LETRAS.charAt(numero % 23));
+    }
+  } while (confirm('¿Calcular otra letra?'));
+});
+</script>
 </body>
-
 </html>

@@ -1,34 +1,38 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-	<title>U3E1.2</title>
-	<meta charset="utf-8" />
+<meta charset="utf-8">
+<title>Tiempo en escribir</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Cronómetro</h1><button id='go'>Empezar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-	<script>
-
-		var fecha1 = new Date();    //Obtiene un objeto fecha actual.
-
-		var tiempo1 = fecha1.getTime(); //Milisegundos desde 1970 hasta el objeto fecha.
-
-		var nombre = prompt("Introduce el Nombre:");
-		var ape1 = prompt("Introduce apellido 1:");
-		var ape2 = prompt("Introduce Apellido 2:");
-
-		var fecha2 = new Date();
-		var tiempo2 = fecha2.getTime();
-
-		var total = (tiempo2 - tiempo1) / 1000;
-		total = total.toFixed(1);   //Fija el numero de decimales en 1.
-
-		var salida = "En introducir " + nombre + " " + ape1 + " " + ape2 + " ha tardado " + total + " segundos.";
-
-		document.write(salida);
-
-	</script>
+document.getElementById('go').addEventListener('click', () => {
+  const inicio = Date.now();               // milisegundos desde 1970
+  const nombre = prompt('Nombre');
+  const ap1 = prompt('Primer apellido');
+  const ap2 = prompt('Segundo apellido');
+  if ([nombre, ap1, ap2].includes(null)) return mostrar('Cancelado');
+  const segundos = Math.round((Date.now() - inicio) / 1000);
+  mostrar('En escribir ' + nombre + ' ' + ap1 + ' ' + ap2 + ' has tardado ' + segundos + ' segundos.');
+});
+</script>
 </body>
-
 </html>

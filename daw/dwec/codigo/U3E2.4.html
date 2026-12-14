@@ -1,26 +1,44 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E2.4</title>
-    <meta charset="utf-8" />
-    <style>
-    </style>
+<meta charset="utf-8">
+<title>Ventana con retraso</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Ventana nueva</h1>
+<input id="n" value="Lucía"> <button id="go">Abrir en 10 s</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-
-        var nombre = prompt("Introduce tu nombre");
-
-        setTimeout(function () {
-            var ventana = window.open("", "", "width=300 height=300");
-            ventana.document.write("Tu nombre es " + nombre);
-            ventana.document.bgColor = "red";
-        }, 10000);
-
-    </script>
+document.getElementById('go').addEventListener('click', () => {
+  const nombre = document.getElementById('n').value;
+  mostrar('La ventana se abrirá en 10 segundos…');
+  setTimeout(() => {
+    const v = window.open('', '_blank', 'width=320,height=200');
+    if (!v) return mostrar('El navegador ha bloqueado la ventana emergente');
+    v.document.title = 'Hola';
+    v.document.body.style.background = 'red';     // document.bgColor está obsoleto
+    v.document.body.style.color = 'white';
+    v.document.body.style.font = '24px system-ui';
+    v.document.body.textContent = 'Hola, ' + nombre;
+    mostrar('Ventana abierta');
+  }, 10000);
+});
+</script>
 </body>
-
 </html>

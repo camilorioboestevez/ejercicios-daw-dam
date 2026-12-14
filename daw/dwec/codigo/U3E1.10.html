@@ -1,43 +1,41 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E1.10</title>
-    <meta charset="utf-8" />
-    <style>
-        .cuadro {
-            border: 1px solid blue;
-            width: 20%;
-            padding: 20px;
-            margin: 40px;
-        }
-    </style>
+<meta charset="utf-8">
+<title>Quiniela con probabilidades</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Quiniela ponderada</h1><button id='go'>Otra quiniela</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <section class="cuadro">
-        <script>
-
-            var res;
-            var i;
-            var cont = 1;
-            for (i = 0; i < 14; i++) {
-                num = Math.floor((Math.random() * 100) + 1);
-                if (num <= 50) {
-                    document.write("Resultado " + cont + ": 1<br>");
-                }
-                else if (num <= 90) {
-                    document.write("Resultado " + cont + ": X<br>");
-                }
-                else if (num > 90) {
-                    document.write("Resultado " + cont + ": 2<br>");
-                }
-                cont++;
-            }
-
-        </script>
-    </section>
+function signo() {
+  const r = Math.random();     // número entre 0 y 1
+  if (r < 0.5) return '1';     // de 0 a 0,5: 50 %
+  if (r < 0.9) return 'X';     // de 0,5 a 0,9: 40 %
+  return '2';                  // de 0,9 a 1: 10 %
+}
+function quiniela() {
+  limpiar();
+  for (let p = 1; p <= 14; p++) mostrar(String(p).padStart(2) + '.  ' + signo());
+}
+quiniela();
+document.getElementById('go').addEventListener('click', quiniela);
+</script>
 </body>
-
 </html>

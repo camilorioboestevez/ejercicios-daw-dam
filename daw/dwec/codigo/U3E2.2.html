@@ -1,20 +1,40 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E2.2</title>
-    <meta charset="utf-8" />
-    <style>
-    </style>
+<meta charset="utf-8">
+<title>Aviso cada 10 segundos</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Temporizador</h1><button id='parar' class='sec'>Parar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-
-        var aviso = setInterval(function () { alert("Pasaron 10 segundos"); }, 10000);
-
-    </script>
+let segundos = 0;
+mostrar('Empieza la cuenta…');
+// setInterval repite la función cada 10.000 ms y devuelve un identificador para pararlo
+const id = setInterval(() => {
+  segundos += 10;
+  mostrar('Han pasado ' + segundos + ' segundos');
+}, 10000);
+document.getElementById('parar').addEventListener('click', () => {
+  clearInterval(id);
+  mostrar('Parado');
+});
+</script>
 </body>
-
 </html>

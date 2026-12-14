@@ -1,105 +1,36 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U2E10</title>
-    <meta charset="utf-8" />
+<meta charset="utf-8">
+<title>Pirámide hasta un número</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Pirámide</h1>
+<label>Hasta <input id="n" type="number" min="1" max="50" value="12"></label> <button id="go">Dibujar</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-        var resto = 0;
-        var letra = "";
-        do {
-            var numero = prompt("Introduce tu dni");
-            if (Number(numero) == numero) {
-                numero = Number(numero);
-                if (numero >= 0 && numero <= 99999999) {
-                    resto = numero % 23;
-                    switch (resto) {
-                        case 0:
-                            letra = "T";
-                            break;
-                        case 1:
-                            letra = "R";
-                            break;
-                        case 2:
-                            letra = "W";
-                            break;
-                        case 3:
-                            letra = "A";
-                            break;
-                        case 4:
-                            letra = "G";
-                            break;
-                        case 5:
-                            letra = "M";
-                            break;
-                        case 6:
-                            letra = "Y";
-                            break;
-                        case 7:
-                            letra = "F";
-                            break;
-                        case 8:
-                            letra = "P";
-                            break;
-                        case 9:
-                            letra = "D";
-                            break;
-                        case 10:
-                            letra = "X";
-                            break;
-                        case 11:
-                            letra = "B";
-                            break;
-                        case 12:
-                            letra = "N";
-                            break;
-                        case 13:
-                            letra = "J";
-                            break;
-                        case 14:
-                            letra = "Z";
-                            break;
-                        case 15:
-                            letra = "S";
-                            break;
-                        case 16:
-                            letra = "Q";
-                            break;
-                        case 17:
-                            letra = "V";
-                            break;
-                        case 18:
-                            letra = "H";
-                            break;
-                        case 19:
-                            letra = "L";
-                            break;
-                        case 20:
-                            letra = "C";
-                            break;
-                        case 21:
-                            letra = "K";
-                            break;
-                        case 22:
-                            letra = "E";
-                            break;
-                        default:
-                            alert("Numero erroneo");
-                    }
-                }
-                document.write("Numero: " + numero + ", Letra: " + letra + "<br>");
-            }
-            else {
-                if (numero != undefined) {
-                    alert(numero + " No es un numero");
-                }
-            }
-        } while (numero != undefined);
-    </script>
+document.getElementById('go').addEventListener('click', () => {
+  limpiar();
+  const n = Number(document.getElementById('n').value);
+  if (!Number.isInteger(n) || n < 1 || n > 50) return mostrar('Elige un número entero del 1 al 50');
+  for (let fila = 1; fila <= n; fila++) mostrar(String(fila).repeat(fila));
+});
+</script>
 </body>
-
 </html>

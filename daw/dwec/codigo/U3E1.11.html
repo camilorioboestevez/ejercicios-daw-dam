@@ -1,25 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E1.11</title>
-    <meta charset="utf-8" />
-    <style>
-    </style>
+<meta charset="utf-8">
+<title>Pasar a mayúsculas</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Mayúsculas</h1>
+<input id="t" value="Lucía Pérez Gómez"> <button id="go">Convertir</button>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-
-        var nom = prompt("Introduce Nombre:");
-        var apel = prompt("Introduce Apellidos:");
-        nom = nom.toUpperCase();
-        apel = apel.toUpperCase();
-
-        document.write("NOMBRE: " + nom + " " + apel + ".");
-
-    </script>
+document.getElementById('go').addEventListener('click', () => {
+  let nombre = document.getElementById('t').value;
+  nombre = nombre.toUpperCase();              // los textos no cambian: se reasigna el nuevo
+  mostrar(nombre);
+});
+</script>
 </body>
-
 </html>

@@ -1,115 +1,52 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U3E1.3</title>
-    <meta charset="utf-8" />
+<meta charset="utf-8">
+<title>Calendario de un mes</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Calendario</h1>
+<label>Mes <select id="mes"></select></label>
+<label>Año <input id="anio" type="number" value="2026"></label>
+<button id="go">Mostrar</button><div id="zona"></div>
+<script>
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+               'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
-    <script>
+const selMes = document.getElementById('mes');
+MESES.forEach((m, i) => selMes.add(new Option(m, i)));
+selMes.value = new Date().getMonth();
 
-        var mes = prompt("Introduce Mes");
-        var ano = prompt("Introduce Año");
-        mes = mes.toUpperCase();
-        document.write(mes + " - " + ano); //toUpperCase() convierte en mayusculas.
-        document.write("<br><br>");
-        var mesnum;
-        switch (mes) {  //Algoritmo para saber el num del mes.
-            case "ENERO":
-                mesnum = 0;
-                break;
-            case "FEBRERO":
-                mesnum = 1;
-                break;
-            case "MARZO":
-                mesnum = 2;
-                break;
-            case "ABRIL":
-                mesnum = 3;
-                break;
-            case "MAYO":
-                mesnum = 4;
-                break;
-            case "JUNIO":
-                mesnum = 5;
-                break;
-            case "JULIO":
-                mesnum = 6;
-                break;
-            case "AGOSTO":
-                mesnum = 7;
-                break;
-            case "SEPTIEMBRE":
-                mesnum = 8;
-                break;
-            case "OCTUBRE":
-                mesnum = 9;
-                break;
-            case "NOVIEMBRE":
-                mesnum = 10;
-                break;
-            case "DICIEMBRE":
-                mesnum = 11;
-                break;
-        }
-        var mesdias;
-        //Algoritmo para saber los días que tiene cada mes.
-        if ((mes == "ENERO") || (mes == "MARZO") || (mes == "MAYO") || (mes == "JULIO")) {
-            mesdias = 31;
-        }
-        else if ((mes == "AGOSTO") || (mes == "OCTUBRE") || (mes == "DICIEMBRE")) {
-            mesdias = 31;
-        }
-        else if ((mes == "ABRIL") || (mes == "JUNIO") || (mes == "SEPTIEMBRE") || (mes == "NOVIEMBRE")) {
-            mesdias = 30;
-        }
-        else if (mes == "FEBRERO") {
-            if ((ano % 4 == 0) && (ano % 100 != 0) || (ano % 400 == 0)) {
-                mesdias = 29;
-            }
-            else {
-                mesdias = 28;
-            }
-        }
-        var fecha = new Date(ano, mesnum);
-        var vardia = fecha.getDay();    //getDay() devuelve el dia de la semana.(0-6).
-        switch (vardia) { //Algoritmo para calcular el dia según el número.
-            case 0:
-                dia = "Domingo";
-                break;
-            case 1:
-                dia = "Lunes";
-                break;
-            case 2:
-                dia = "Martes";
-                break;
-            case 3:
-                dia = "Miercoles";
-                break;
-            case 4:
-                dia = "Jueves";
-                break;
-            case 5:
-                dia = "Viernes";
-                break;
-            case 6:
-                dia = "Sabado";
-                break;
-        }
-        var arraydias = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"];
+document.getElementById('go').addEventListener('click', () => {
+  const mes = Number(selMes.value), anio = Number(document.getElementById('anio').value);
+  const diasDelMes = new Date(anio, mes + 1, 0).getDate();     // día 0 del mes siguiente = último de este
+  const primero = (new Date(anio, mes, 1).getDay() + 6) % 7;   // 0 = lunes
 
-        var i;
-        for (i = 1; i <= mesdias; i++) {
-            if (vardia == 7) {
-                vardia = 0;
-            }
-            document.write(i + "(" + arraydias[vardia] + "), ");
-            document.write("<br>");
-            vardia++;
-        }
-    </script>
+  const tabla = document.createElement('table');
+  tabla.createCaption().textContent = MESES[mes].toUpperCase() + ' ' + anio;
+  const cab = tabla.insertRow();
+  for (const d of ['L', 'M', 'X', 'J', 'V', 'S', 'D']) cab.insertCell().textContent = d;
+
+  let fila = tabla.insertRow();
+  for (let i = 0; i < primero; i++) fila.insertCell();          // huecos antes del día 1
+  for (let dia = 1; dia <= diasDelMes; dia++) {
+    if (fila.cells.length === 7) fila = tabla.insertRow();
+    const td = fila.insertCell();
+    td.textContent = dia;
+    if (fila.cells.length >= 6) td.style.background = '#fee2e2';   // sábado y domingo
+  }
+  document.getElementById('zona').replaceChildren(tabla);
+});
+</script>
 </body>
-
 </html>

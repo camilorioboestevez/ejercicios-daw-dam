@@ -1,38 +1,36 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>U2E13</title>
-    <meta charset="utf-8" />
+<meta charset="utf-8">
+<title>Múltiplos de 4 y de 9</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.5;color:#1f2937}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+button.sec{background:#6b7280}input,select{padding:.3rem;margin:.2rem 0}
+table{border-collapse:collapse;margin-top:.5rem}td,th{border:1px solid #cbd5e1;padding:.25rem .5rem}
+.resultado{margin-top:.75rem;padding:.5rem;background:#f1f5f9;border-radius:6px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}
+.par{background:#dbeafe}.impar{background:#fef3c7}
+
+</style>
 </head>
-
 <body>
+<h1>Del 1 al 500</h1>
+<div id="resultado" class="resultado"></div>
+<script>
+function mostrar(texto) {
+  document.getElementById('resultado').textContent += texto + '\n';
+}
+function limpiar() {
+  document.getElementById('resultado').textContent = '';
+}
 
-    <script>
-        do {
-            document.write("<hr>");
-            var i;
-            var numrep = prompt("Introduce numero de repeticiones");
-            if (Number(numrep) == numrep) {
-                if (numrep > 0 && numrep <= 50) {
-                    var rep = 0;
-                    for (i = numrep; i >= 1; i--) {
-                        for (rep = i; rep >= 1; rep--) {
-                            document.write(i);
-                        }
-                        document.write("<br>");
-                    }
-                } else {
-                    alert("Introduce un numero valido");
-                }
-            } else {
-                if (numrep != undefined) {
-                    alert("Introduce un valor correcto");
-                }
-            }
-
-        } while (numrep != undefined);
-    </script>
+for (let n = 1; n <= 500; n++) {
+  const marcas = [];
+  if (n % 4 === 0) marcas.push('múltiplo de 4');
+  if (n % 9 === 0) marcas.push('múltiplo de 9');
+  mostrar(n + (marcas.length ? '  (' + marcas.join(' y ') + ')' : ''));
+  if (n % 5 === 0) mostrar('-----------------------');
+}
+</script>
 </body>
-
 </html>
