@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Tipos propios reutilizables -->
+  <xs:simpleType name="tipoGenero">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="novela"/>
+      <xs:enumeration value="informatica"/>
+      <xs:enumeration value="poesia"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoId">
+    <xs:restriction base="xs:ID">
+      <xs:pattern value="L[0-9]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="tipoPrecio">
+    <xs:simpleContent>
+      <xs:extension base="xs:decimal">
+        <xs:attribute name="moneda" type="xs:string" fixed="EUR"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:element name="biblioteca">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="libro" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="titulo" type="xs:string"/>
+              <xs:element name="autor" type="xs:string" maxOccurs="unbounded"/>
+              <xs:element name="anio">
+                <xs:simpleType>
+                  <xs:restriction base="xs:gYear">
+                    <xs:minInclusive value="1450"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="paginas" type="xs:positiveInteger"/>
+              <xs:element name="precio" type="tipoPrecio"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="tipoId" use="required"/>
+            <xs:attribute name="genero" type="tipoGenero" use="required"/>
+            <xs:attribute name="prestado" default="no">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="si"/>
+                  <xs:enumeration value="no"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="nombre" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

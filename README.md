@@ -33,6 +33,7 @@ Los scripts PHP, ordenados por tema (arrays, bucles, condicionales, fechas, form
 | Módulo | Ejercicios | Versión web |
 | --- | --- | --- |
 | Programación | [Java con solución](dam/ejerciciosprogjava.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciosprogjava.php) |
+| Lenguajes de marcas | [XML, DTD, XSD, XPath y XSLT](dam/ejercicioslmxml.md) (archivos en [`dam/lm`](dam/lm)) | [dam.easycode.es](https://dam.easycode.es/ejercicioslmxml.php) |
 | Bases de datos | [SQL con solución](dam/ejerciciosbdsql.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciosbdsql.php) |
 | Entornos de desarrollo | [Pruebas, depuración, refactorización y casos de uso](dam/ejercicioseduso.md) | [dam.easycode.es](https://dam.easycode.es/ejercicioseduso.php) |
 

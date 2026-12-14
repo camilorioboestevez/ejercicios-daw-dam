@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<biblioteca nombre="Biblioteca del instituto">
+  <libro id="L1" genero="novela" prestado="no">
+    <titulo>El faro del norte</titulo>
+    <autor>Sara Llorente</autor>
+    <anio>2008</anio>
+    <paginas>352</paginas>
+    <precio moneda="EUR">10.95</precio>
+  </libro>
+  <libro id="L2" genero="informatica" prestado="si">
+    <titulo>Aprende Python</titulo>
+    <autor>Marta Gil</autor>
+    <autor>Iván Soto</autor>
+    <anio>2022</anio>
+    <paginas>320</paginas>
+    <precio moneda="EUR">29.90</precio>
+  </libro>
+  <libro id="L3" genero="informatica" prestado="no">
+    <titulo>Bases de datos desde cero</titulo>
+    <autor>Lucía Prado</autor>
+    <anio>2019</anio>
+    <paginas>410</paginas>
+    <precio moneda="EUR">34.50</precio>
+  </libro>
+  <libro id="L4" genero="poesia" prestado="si">
+    <titulo>Versos de mar</titulo>
+    <autor>Elena Ríos</autor>
+    <anio>2015</anio>
+    <paginas>96</paginas>
+    <precio moneda="EUR">12.00</precio>
+  </libro>
+</biblioteca>

@@ -1,0 +1,13 @@
+<!ELEMENT biblioteca (libro+)>
+<!ATTLIST biblioteca nombre CDATA #REQUIRED>
+<!ELEMENT libro (titulo, autor+, anio, paginas, precio)>
+<!ATTLIST libro
+  id       ID                               #REQUIRED
+  genero   (novela | informatica | poesia)  #REQUIRED
+  prestado (si | no)                        "no">
+<!ELEMENT titulo  (#PCDATA)>
+<!ELEMENT autor   (#PCDATA)>
+<!ELEMENT anio    (#PCDATA)>
+<!ELEMENT paginas (#PCDATA)>
+<!ELEMENT precio  (#PCDATA)>
+<!ATTLIST precio moneda CDATA #FIXED "EUR">
