@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 7</title>
+<script>
+// JavaScript Documentfunction masiva(precio,iva){
+
+
+function masiva(precio,iva){
+    if(iva==undefined){  //tambien con (typeof iva == 'undefined');
+		iva = 10;	
+	}
+	
+	// Otra forma sería                     iva = iva || 1.10;
+	
+	var salida = (precio + precio*iva/100);
+	
+	salida = salida.toFixed(2);
+	return salida;
+	
+}
+/*TAMBIÉN SE PUEDE HACER ASI
+
+function masiva(precio,iva='1.10'){
+	var salida = (precio*iva);
+	salida = salida.toFixed(2);
+	return salida;
+	
+}
+*/
+</script>
+</head>
+<!--7) Modifica la función anterior de forma que si no se envía el segundo parámetro a la misma, el valor por
+defecto del iva sea del 10%.-->
+
+	<script>
+
+		var precio = Number(prompt("Introduce el precio"));
+		var iva = Number(prompt("Introduce el iva"));
+		
+		if(iva > 0){
+			var resultado = masiva(precio,iva);
+		}
+		else{
+			var resultado = masiva(precio);
+		}
+		
+		document.write("Precio Sin Iva: "+precio);
+
+		document.write("<br>Precio Más Iva: "+resultado);
+
+	</script>
+
+<body>
+</body>
+</html>

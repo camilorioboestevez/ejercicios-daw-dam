@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 15</title>
+<script>
+// JavaScript Document
+
+// JavaScript Document
+function parentesis(arrai) {
+	var salida = "";
+	var car = "";
+	var concat = false;
+	 
+	if (arrai[1] == 2) {
+		
+		 for (var i = 0; i < arrai[0].length; i++) {
+
+			car = arrai[0][i];
+
+			if (car == ">") {
+				concat = false;
+			}
+
+			if (concat) {
+				salida = salida + car;
+			}
+
+			if (car == "<") {
+				concat = true;
+			}
+		}
+	}
+	
+	else{
+
+		for (var i = 0; i < arrai[0].length; i++) {
+
+			car = arrai[0][i];
+
+			if (car == ")") {
+				concat = false;
+			}
+
+			if (concat) {
+				salida = salida + car;
+			}
+
+			if (car == "(") {
+				concat = true;
+			}
+		}
+	}
+	return salida;
+}
+</script>
+</head>
+
+<body>
+
+	<script>
+	/*15) Realiza de nuevo el ejercicio 10 utilizando los argumentos como un array (arguments).*/
+		
+		    var cadena = prompt("Intruduce un texto con algo entre paréntesis y algo entre < >");
+			var num = Number(prompt("Introduce 1 o 2"));
+		
+			var arrai = [cadena,num];
+		
+			var resultado = parentesis(arrai);
+			
+			document.write(resultado);
+	
+	
+	</script>
+
+</body>
+</html>

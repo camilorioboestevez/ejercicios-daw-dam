@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 11</title>
+	<script>
+// JavaScript Document
+
+function aleatorio(min=1,max=100){
+	var aleat = Math.round((Math.random() * (max-min))+min);
+	return aleat;
+}
+</script>
+</head>
+<!--11) Crea una función que genere número entero aleatorio entre min y max, que serán pasados como
+parámetros. Por defecto min = 1 y max = 100. Podrás utilizar esta función en los siguientes ejercicios...-->
+
+	<script>
+
+		var minimo = Number(prompt("Introduce el mínimo"));
+		var maximo = Number(prompt("Introduce el maximo"));
+		
+		var resultado = aleatorio(minimo,maximo);
+		//var resultado = aleatorio(minimo);
+		//var resultado = aleatorio();
+			
+		document.write(resultado);
+		
+	</script>
+
+<body>
+</body>
+</html>

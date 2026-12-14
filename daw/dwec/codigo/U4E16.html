@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 16</title>
+<script>
+// JavaScript Document
+
+function dosdec(num){
+	
+	var salida = num.toFixed(2);
+	return salida;
+}
+
+
+function masiva(precio,iva){
+    var temp = (precio + precio*iva/100);
+    var devolver = dosdec(temp);
+    return devolver;
+}
+</script>
+</head>
+
+<body>
+
+	<script>
+		
+		/*16) Realiza una función que reciba un número – que puede contener decimales – y lo devuelva con 2
+decimales. Reescribe la función del ejercicio 6 utilizando esta nueva función.*/
+	
+		var precio = Number(prompt("Introduce un número con decimales"));
+		
+		var iva = Number(prompt("Introduce el Iva"));
+		
+		var resultado = masiva(precio,iva);
+		
+		document.write("Precio Sin Iva: "+precio+"<br>Precio Con Iva: " +resultado);
+	
+	
+	
+	</script>
+
+</body>
+</html>

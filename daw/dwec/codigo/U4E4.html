@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>4</title>
+    <meta charset="utf-8" />
+    <script>
+function letradni(numero){
+    var letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+	var letra = "";
+    var car = "";
+	//SI EL NÚMERO TIENE 8 CIFRAS
+	if((numero > 9999999) && (numero < 100000000)){
+		var indice = numero % 23;
+    	
+		//COPIA EL CARACTER QUE ESTÁ EN LA POSICIÓN INDICE
+		letra = letras.charAt(indice);
+	
+	}
+	else{
+		letra = 0;
+	}
+    
+    return letra;
+}
+</script>
+</head>
+
+<body font-family="arial" font-size="14px">
+    <!--4) Crea una función que reciba un parámetro, un dni, y devuelva la letra del mismo. Si el dni pasado tiene
+algún error devolverá “”. -->
+
+    <script>
+
+        var numero = Number(prompt("Introduce el número del dni"));
+
+        var letra = letradni(numero);
+
+        if(letra != 0){
+            document.write("La letra es "+letra);
+        }
+        else{
+            document.write("Número erróneo");
+        }
+        
+    </script>
+
+</body>
+
+</html>

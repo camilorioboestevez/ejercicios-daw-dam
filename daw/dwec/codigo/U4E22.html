@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 22</title>
+</head>
+
+<body>
+<script>
+	/*22) Pide una arrayPalabras por teclado. Crea un array con cada una de las palabras de la arrayPalabras introducida.
+Indica :
+- Número de palabras
+- La primera y última palabra del array
+- Muestra el array ordenado de la a-z
+- Muestra el array ordenado de la z-a
+- Convierte todo el array a mayúsculas.*/
+	
+	var textoTeclado = prompt("Introduce un texto");
+
+	var texto = textoTeclado.toLowerCase();
+	
+	var arrayPalabras = texto.split(" ");
+	
+	var numpalabras = arrayPalabras.length;
+	
+	document.write("Número de palabras: "+numpalabras+"<br>");
+	
+	var primera = arrayPalabras[0];
+	
+	document.write("Primera palabra: "+primera+"<br>");
+	
+	var ultima = arrayPalabras[arrayPalabras.length-1];
+	
+	document.write("Última palabra: "+ultima+"<br>");
+	
+	var ordenado = arrayPalabras.sort();
+	
+	document.write("Palabras ordenadas A - Z: "+ordenado+"<br>");
+	
+	var reves = arrayPalabras.reverse();
+	
+	document.write("Palabras ordenadas Z - A: "+reves+"<br>");
+	
+	for(var i=0;i<arrayPalabras.length; i++){
+		document.write(arrayPalabras[i].toUpperCase()+" ");
+	}
+	
+	
+
+	</script>
+
+</body>
+</html>

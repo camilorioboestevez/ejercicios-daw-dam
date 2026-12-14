@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 12</title>
+<script>
+// JavaScript Document
+
+function devuelvefecha(fecha,formato=1){
+	var resultado = "";
+	var dianum = fecha.getDay();
+	var dialetras;
+	switch(dianum){
+		case 0:
+			dialetras = "Domingo";
+			break;
+		case 1:
+			dialetras = "Lunes";
+			break;
+		case 2:
+			dialetras = "Martes";
+			break;
+		case 3:
+			dialetras = "Miércoles";
+			break;
+		case 4:
+			dialetras = "Jueves";
+			break;
+		case 5:
+			dialetras = "Viernes";
+			break;
+		case 6:
+			dialetras = "Sábado";
+	}
+	
+	var mesnum = fecha.getMonth();
+	var mesletras;
+	switch(mesnum){
+		case 0:
+			mesletras = "Enero";
+			break;
+		case 1:
+			mesletras = "Febrero";
+			break;
+		case 2:
+			mesletras = "Marzo";
+			break;
+		case 3:
+			mesletras = "Abril";
+			break;
+		case 4:
+			mesletras = "Mayo";
+			break;
+		case 5:
+			mesletras = "Junio";
+			break;
+		case 6:
+			mesletras = "Julio";
+			break;
+		case 7:
+			mesletras = "Agosto";
+			break;
+		case 8:
+			mesletras = "Septiembre";
+			break;
+		case 9:
+			mesletras = "Octubre";
+			break;
+		case 10:
+			mesletras = "Noviembre";
+			break;
+		case 11:
+			mesletras = "Diciembre";
+			
+	}
+	
+	if(formato == 2){
+		resultado = (fecha.getDate()+" / "+(fecha.getMonth()+1)+" / "+fecha.getFullYear()+" "+fecha.getHours()+":"+fecha.getMinutes()+" h");
+	}
+	else{
+		resultado = (dialetras+" "+fecha.getDate()+" de "+mesletras+" de "+fecha.getFullYear());
+	}
+	
+	return resultado;
+}
+</script>
+</head>
+<!--12) Crea una función que reciba un objeto tipo Date y un parámetro y devuelva un string con la fecha en un
+formato u otro dependiendo del segundo parámetro. Si no se indica segundo parámetro devolverá el primer
+formato de fecha.
+Ejemplo de formato 1 : Martes, 12 de Abril de 2015
+Ejemplo de formato 2 : 12 / 04 / 2015 18:14 h.-->
+
+	<script>
+
+		var fecha = new Date();
+		var elige = Number(prompt("Formato 1 o 2"));
+		
+		var resultado = devuelvefecha(fecha,elige);
+	
+		document.write(resultado);
+		
+	</script>
+
+<body>
+</body>
+</html>

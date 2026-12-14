@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 10</title>
+<script>
+// JavaScript Document
+function parentesis(cadena, numero = 1) {
+	var salida = "";
+	var car = "";
+	var concat = false;
+	if (numero == 1) {
+
+		for (var i = 0; i < cadena.length; i++) {
+
+			car = cadena.charAt(i);
+
+			if (car == ")") {
+				concat = false;
+			}
+
+			if (concat) {
+				salida = salida + car;
+			}
+
+			if (car == "(") {
+				concat = true;
+			}
+		}
+	} else if (numero == 2) {
+		for (var i = 0; i < cadena.length; i++) {
+
+			car = cadena.charAt(i);
+
+			if (car == ">") {
+				concat = false;
+			}
+
+			if (concat) {
+				salida = salida + car;
+			}
+
+			if (car == "<") {
+				concat = true;
+			}
+		}
+	}
+	return salida;
+}
+</script>
+</head>
+<!--10) Crea una función que reciba como parámetros una cadena y un número. Si el número es 1, devolverá la
+parte de la cadena que se encuentra entre paréntesis. Si el número es un 2, devolverá la parte de la cadena
+que se encuentra entre los signos < y >. Por defecto, si no se introduce el segundo parámetro, deberá buscar
+lo que se encuentre entre paréntesis..-->
+
+	<script>
+
+			var cadena = prompt("Intruduce un texto con algo entre paréntesis y algo entre < >");
+			var num = Number(prompt("Introduce 1 o 2"));
+		
+			var resultado = parentesis(cadena,num);
+			
+			document.write(resultado);
+		
+	</script>
+
+<body>
+</body>
+</html>

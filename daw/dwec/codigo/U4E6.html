@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 6</title>
+<script>
+function masiva(precio,iva){
+    var salida = (precio + precio*iva/100);
+    salida = salida.toFixed(2);
+    return salida;
+}
+</script>
+</head>
+<!--6) Crea una función que reciba dos parámetros, precio e iva, y devuelva el precio con el iva indicado. Deberá
+devolver el resultado con 2 decimales.-->
+
+	<script>
+
+		var precio = Number(prompt("Introduce el precio"));
+		var iva = 21;
+		
+		var resultado = masiva(precio,iva);
+
+		document.write("Precio Sin Iva: "+precio);
+
+		document.write("<br>Precio Más Iva: "+resultado);
+
+	</script>
+
+<body>
+</body>
+</html>

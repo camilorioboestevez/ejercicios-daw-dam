@@ -12,6 +12,7 @@ La teoría completa de cada módulo está en [daw.easycode.es](https://daw.easyc
 | --- | --- |
 | [Tema 2: condicionales, bucles y entrada de datos](daw/dwec/ejerciciosdwecud2.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecud2.php) |
 | [Tema 3: fechas, números aleatorios y cadenas](daw/dwec/ejerciciosdwecud3.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecud3.php) |
+| [Tema 4: funciones y arrays](daw/dwec/ejerciciosdwecud4.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecud4.php) |
 | [Arrays, objetos, cadenas y funciones](daw/dwec/ejerciciosdwecjs.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecjs.php) |
 
 El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/dwec/codigo`](daw/dwec/codigo).

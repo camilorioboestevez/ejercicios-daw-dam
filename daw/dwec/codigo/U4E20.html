@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 20</title>
+<script>
+// JavaScript Document
+
+function aleatorio(min=1,max=100){
+	var aleat = Math.round((Math.random() * (max-min))+min);
+	return aleat;
+}
+</script>
+</head>
+
+<body>
+
+<script>
+	/*20) Crea dos arrays de 10 elementos y rellénalo con valores aleatorios. Luego ordena los dos arrays. Realiza
+un script que cree un tercer array de 20 elementos con los elementos de los dos arrays anteriores y ordenados
+(hay que ir creándolo a medida que se lean los arrays, no vale ordenarlo al final de todo)*/
+	
+	//DECLARAMOS LOS DOS ARRAYS DE 10 ELEMENTOS
+	var array1 = new Array(10);
+	var array2 = new Array(10);
+	var array3 = new Array();
+	
+	//LOS LLENAMOS CON NÚMEROS ALEATORIOS DEL 1 AL 100
+	for(var i=0; i<10; i++){
+		array1[i] = aleatorio();
+		array2[i] = aleatorio();
+	}
+	
+	//ORDENAMOS LOS DOS ARRAYS
+	array1.sort(function(a,b){return a-b});
+	array2.sort(function(a,b){return a-b});
+	
+	//BUCLE PARA UNIR LOS DOS ARRAYS EN EL TERCER ARRAY
+	for(i=0;i<array1.length; i++){
+		
+		//REVISAR ALGORITMO DE ORDENACIÓN
+		if(array1[i] > array2[i]){
+			array3.push(array2[i]);
+			array3.push(array1[i]);
+		}
+		else{
+			array3.push(array1[i]);
+			array3.push(array2[i]);
+		}
+	}
+	
+	//IMPRIMIMOS EL TERCER ARRAY
+	for(i=0;i<array3.length; i++){
+		document.write(array3[i]+"<br>");
+	}
+	
+
+	</script>
+</body>
+</html>

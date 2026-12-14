@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 17</title>
+</head>
+
+<body>
+
+	<script>
+	
+		/*17) Crea una función en el objeto Array (prototype) que ponga al revés cada elemento del mismo y en
+mayúsculas*/
+	
+		var letras = new Array("a","b","c","d");
+		
+		Array.prototype.revesmayus = function(){
+			for(var i=0;i<this.length;i++){
+				this[i] = this[i].toUpperCase();
+			}
+			this.reverse();
+		}
+		
+		letras.revesmayus();
+		
+		var nombres = new Array("juan","carlos","pedro","Elías");
+		
+		nombres.revesmayus();
+		
+		for(var i=0; i< letras.length;i++){
+			document.write(letras[i]+"<br>");
+			document.write(nombres[i]+"<br>");
+		}
+		
+	</script>
+
+
+
+</body>
+</html>

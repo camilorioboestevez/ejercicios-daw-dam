@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 18</title>
+</head>
+
+<body>
+
+
+	<script>
+		/*18) Crea un script que compruebe si los paréntesis introducidos en una cadena de texto son correctos.
+	Ejemplo válido : Jose ( luis (aragon) y ) seijo
+	Pero si tecleamos : Jose ( luis )) aragon y (( seijo )
+	será incorrecto.
+	Para ello utiliza un array que inserte el valor “(“ cada vez que lo encuentres y elimina el último elemento del
+	array cada vez que encuentres “)”. Para eliminar tiene que existir por lo menos un valor. Si al final el array
+	está vacio el texto es correcto.*/
+
+		var profe = "( luis )) aragon y (( seijo )";
+		
+		var prueba = new Array();
+		var temp = "";
+		var cont = 0;
+		
+		for(var i = 0; i< profe.length; i++){
+			temp = profe[i];
+			if(temp == "("){
+				prueba.unshift("(");
+				cont ++;
+			}
+			if(temp == ")"){
+				if (cont>0){
+				prueba.pop();
+					cont --;
+					}
+				else{
+					prueba.unshift(")");
+				}
+			}
+		}
+		
+		if(prueba.length == 0){
+			document.write("Los Paréntesis están correctos");
+		}
+		else{
+			document.write("Hay un paréntesis de más");
+		}
+		
+	</script>
+
+</body>
+</html>

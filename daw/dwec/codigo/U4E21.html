@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Ejercicio 21</title>
+  <script>
+//NUMERO DE FILAS Y COLUMNAS
+var fil = 13;
+var col = 20;
+//CREAMOS EL ARRAY DE 13 ELEMENTOS PARA LAS FILAS
+var arraysala = new Array(13);
+
+//BUCLE PARA CREAR EL ARRAY BIDIMENSIONAL PARA LAS COLUMNAS EN CADA FILA
+for (var i = 0; i < arraysala.length; i++) {
+	arraysala[i] = new Array(20);
+}
+
+//MÉTODO RESERVAR BUTACA
+function reservar(filabutaca, colbutaca, nombre) {
+	var devolver = 0;
+	if (arraysala[filabutaca][colbutaca] == undefined) {
+		arraysala[filabutaca][colbutaca] = nombre;
+		devolver = true;
+	} else {
+		devolver = false;
+	}
+	return devolver;
+}
+
+//MÉTODO IMPRIMIR PATIO DE BUTACAS
+function imprimir() {
+	var temp = "";
+	temp = "<table class='patio'><tr><th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr>";
+	for (var i = 0; i < fil; i++) {
+		temp = temp + "<tr><th>" + i + "</th>";
+		for (var j = 0; j < col; j++) {
+			if (arraysala[i][j] == undefined) {
+				temp = temp + "<td class='libre'><button type='button' class='boton' onclick='reserbut(" + i + "," + j + ")'>" + i + "-" + j + "<br>Libre</td>";
+			} else {
+				temp = temp + "<td class='ocupado'>" + i + "-" + j + "<br>" + arraysala[i][j] + "</td>";
+			}
+		}
+		temp = temp + "</tr>";
+	}
+	temp = temp + "</table>";
+
+	return temp;
+}
+
+//CAPTURA DEL EVENTO DEL BOTÓN RESERVAR. LLAMA AL MÉTODO RESERVAR Y IMPRIMIR
+function reserbut(fila, columna) {
+	var nombre = prompt("Introduce tu nombre");
+	var resultado = reservar(fila, columna, nombre);
+	if (!resultado) {
+		alert("Butaca reservada");
+	}
+	var impresion = imprimir();
+	document.getElementById("patiobutacas").innerHTML = impresion;
+}
+
+//CAPTURA DEL EVENTO DEL BOTÓN VER PATIO DE BUTACAS. LLAMA A IMPRIMIR
+function llamaImprimir() {
+	var impresion = imprimir();
+	document.getElementById("patiobutacas").innerHTML = impresion;
+}
+
+//CAPTURA DEL EVENTO DEL BOTÓN ANULAR RESERVA. ANULA Y LLAMA A IMPRIMIR
+function llamaAnular() {
+	var fila = Number(prompt("Introduce la fila"));
+	var columna = Number(prompt("Introduce la columna"));
+	if(arraysala[fila][columna] != undefined){
+		arraysala[fila][columna] = undefined;
+		alert("Reserva anulada");
+	}
+	llamaImprimir();
+}
+</script>
+  <style>
+/*-----------ESTILOS DE LOS DIVS-------------*/
+#cuerpo {
+	width: 80%;
+	background-color: darkturquoise;
+	margin: 0 auto;
+}
+#botones {
+	width: 100%;
+	margin: 0 auto;
+	text-align: center;
+}
+#patiobutacas {
+	width: 100%;
+	margin: 0 auto;
+	padding: 5px;
+}
+/*---------------FORMULARIO BOTÓN VER-------------*/
+.form {
+	text-align: center;
+	margin: 0 auto;
+	font-size: 25px;
+	padding: 5px;
+}
+.form td {
+	border: 1px solid blue;
+}
+.botonver {
+	width: 80px;
+	padding: 6px 8px;
+	background-color: blue;
+	color: white;
+	font-size: 20px;
+}
+.botonanular{
+	width: 80px;
+	padding: 6px 8px;
+	background-color: red;
+	color: white;
+	font-size: 20px;
+}
+/*----------TABLA DE BUTACAS----------------*/
+.patio {
+	margin: 0 auto;
+}
+.patio td {
+	width: 60px;
+	height: 60px;
+	text-align: center;
+}
+.patio td:hover {
+	color: white;
+}
+.patio th {
+	background-color: white;
+}
+.ocupado {
+	background-color: #CC3C3C;
+}
+.ocupado:hover {
+}
+.libre {
+	background-color: #60B40F;
+}
+.libre:hover {
+}
+.boton {
+	width: 60px;
+	height: 60px;
+	background-color: green;
+}
+.boton:hover {
+	color: white;
+}
+/*----------------FIN DEL CSS---------------------*/
+</style>
+</head>
+
+<body>
+
+  <!--21) Haz un script que permita reservar butacas en un cine de 13 filas y 20 columnas. Necesitaremos :
+imprimir la sala indicando las butacas ocupadas. Preguntar al usuario fila y columna deseada. Indicar si está
+libre o no. Si está libre confirmar la petición. Listar solo las butacas reservadas. Realiza las funciones
+necesarias.-->
+  <div id="cuerpo">
+    <div id="botones">
+      <h1>Compra de Entradas</h1>
+      <table class="form">
+        <tr>
+          <th colspan="2">Ver Patio de Butacas</th>
+          <th>
+            <button type="button" class="botonver" onclick="llamaImprimir()">Ver</button>
+          </th>
+        </tr>
+      </table>
+      
+    </div>
+    <div id="patiobutacas"></div>
+    <div id="anulacion">
+    	<table class="form">
+        <tr>
+          <th colspan="2">Anular reserva</th>
+          <th>
+      <button type="button" class="botonanular" onclick="llamaAnular()">Anular</button>
+      </th>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</body>
+
+</html>
