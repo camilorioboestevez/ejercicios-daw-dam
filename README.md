@@ -23,10 +23,9 @@ El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/d
 | Ejercicios | Versión web |
 | --- | --- |
 | [Ejercicios resueltos de PHP](daw/dwes/ejerciciosdwesphp.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesphp.php) |
-| [Funciones predefinidas](daw/dwes/ejerciciosdwesfuncpredef.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesfuncpredef.php) |
+| [Funciones predefinidas de PHP](daw/dwes/ejerciciosdwesfuncpredef.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesfuncpredef.php) |
 | [Clases, herencia y fechas](daw/dwes/ejerciciosdwesoopfechas.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesoopfechas.php) |
 
-Los scripts PHP, ordenados por tema (arrays, bucles, condicionales, fechas, formularios, funciones y cadenas), están en [`daw/dwes/codigo`](daw/dwes/codigo).
 
 ## DAM
 
