@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U3E1.3</title>
+    <meta charset="utf-8" />
+</head>
+
+<body>
+
+    <script>
+
+        var mes = prompt("Introduce Mes");
+        var ano = prompt("Introduce Año");
+        mes = mes.toUpperCase();
+        document.write(mes + " - " + ano); //toUpperCase() convierte en mayusculas.
+        document.write("<br><br>");
+        var mesnum;
+        switch (mes) {  //Algoritmo para saber el num del mes.
+            case "ENERO":
+                mesnum = 0;
+                break;
+            case "FEBRERO":
+                mesnum = 1;
+                break;
+            case "MARZO":
+                mesnum = 2;
+                break;
+            case "ABRIL":
+                mesnum = 3;
+                break;
+            case "MAYO":
+                mesnum = 4;
+                break;
+            case "JUNIO":
+                mesnum = 5;
+                break;
+            case "JULIO":
+                mesnum = 6;
+                break;
+            case "AGOSTO":
+                mesnum = 7;
+                break;
+            case "SEPTIEMBRE":
+                mesnum = 8;
+                break;
+            case "OCTUBRE":
+                mesnum = 9;
+                break;
+            case "NOVIEMBRE":
+                mesnum = 10;
+                break;
+            case "DICIEMBRE":
+                mesnum = 11;
+                break;
+        }
+        var mesdias;
+        //Algoritmo para saber los días que tiene cada mes.
+        if ((mes == "ENERO") || (mes == "MARZO") || (mes == "MAYO") || (mes == "JULIO")) {
+            mesdias = 31;
+        }
+        else if ((mes == "AGOSTO") || (mes == "OCTUBRE") || (mes == "DICIEMBRE")) {
+            mesdias = 31;
+        }
+        else if ((mes == "ABRIL") || (mes == "JUNIO") || (mes == "SEPTIEMBRE") || (mes == "NOVIEMBRE")) {
+            mesdias = 30;
+        }
+        else if (mes == "FEBRERO") {
+            if ((ano % 4 == 0) && (ano % 100 != 0) || (ano % 400 == 0)) {
+                mesdias = 29;
+            }
+            else {
+                mesdias = 28;
+            }
+        }
+        var fecha = new Date(ano, mesnum);
+        var vardia = fecha.getDay();    //getDay() devuelve el dia de la semana.(0-6).
+        switch (vardia) { //Algoritmo para calcular el dia según el número.
+            case 0:
+                dia = "Domingo";
+                break;
+            case 1:
+                dia = "Lunes";
+                break;
+            case 2:
+                dia = "Martes";
+                break;
+            case 3:
+                dia = "Miercoles";
+                break;
+            case 4:
+                dia = "Jueves";
+                break;
+            case 5:
+                dia = "Viernes";
+                break;
+            case 6:
+                dia = "Sabado";
+                break;
+        }
+        var arraydias = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"];
+
+        var i;
+        for (i = 1; i <= mesdias; i++) {
+            if (vardia == 7) {
+                vardia = 0;
+            }
+            document.write(i + "(" + arraydias[vardia] + "), ");
+            document.write("<br>");
+            vardia++;
+        }
+    </script>
+</body>
+
+</html>

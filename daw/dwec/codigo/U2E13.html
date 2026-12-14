@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U2E13</title>
+    <meta charset="utf-8" />
+</head>
+
+<body>
+
+    <script>
+        do {
+            document.write("<hr>");
+            var i;
+            var numrep = prompt("Introduce numero de repeticiones");
+            if (Number(numrep) == numrep) {
+                if (numrep > 0 && numrep <= 50) {
+                    var rep = 0;
+                    for (i = numrep; i >= 1; i--) {
+                        for (rep = i; rep >= 1; rep--) {
+                            document.write(i);
+                        }
+                        document.write("<br>");
+                    }
+                } else {
+                    alert("Introduce un numero valido");
+                }
+            } else {
+                if (numrep != undefined) {
+                    alert("Introduce un valor correcto");
+                }
+            }
+
+        } while (numrep != undefined);
+    </script>
+</body>
+
+</html>

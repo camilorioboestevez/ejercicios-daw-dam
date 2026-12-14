@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U3E1.8</title>
+    <meta charset="utf-8" />
+    <style>
+    </style>
+</head>
+
+<body>
+
+    <script>
+        var i = 0;
+        var num;
+        var uno = 0;
+        var dos = 0;
+        var tres = 0;
+        do {
+            num = Math.floor((Math.random() * 49) + 1);
+            if ((num != uno) && (num != dos) && (num != 3)) {
+                document.write(num + "<br>");
+                i++;
+                if (i == 1) {
+                    uno = num;
+                }
+                if (i == 2) {
+                    dos = num;
+                }
+                if (i == 3) {
+                    tres = num;
+                }
+            }
+        } while (i < 3);
+    </script>
+</body>
+
+</html>

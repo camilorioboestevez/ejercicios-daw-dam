@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U3E1.14</title>
+    <meta charset="utf-8" />
+    <style>
+    </style>
+</head>
+
+<body>
+
+    <script>
+
+        var texto = prompt("Introduce el Texto:");
+        var num = prompt("Introduce el número de la Vocal: 1-A 2-E 3-I 4-O 5-U");
+        //Obtenemos la longitud del string.
+		var numchar = texto.length;
+        //Utilizamos otra variable para poder imprimir despues es texto sin modificar.
+        var cadena = texto.toUpperCase();  //Devuelve el string en mayúsculas.
+        var j;
+        var car;
+        var cont = 0;
+        var letra;
+        for (j = 0; j < numchar; j++) {
+            
+			car = cadena.charAt(j);    //recupera el caracter j del string.
+            
+			if (((num == 1) && (car == "A")) || ((num == 2) && (car == "E")) || ((num == 3) && (car == "I")) || ((num == 4) && (car == "O")) || ((num == 5) && (car == "U"))) {
+                cont++;
+                letra = car;
+            }
+        }
+        document.write(cont + " Es el número de veces que aparece la vocal " + letra + " en la frase: " + texto + ".");
+
+    </script>
+</body>
+
+</html>

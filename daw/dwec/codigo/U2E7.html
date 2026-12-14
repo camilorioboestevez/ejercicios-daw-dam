@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+        <title>U2E7</title>
+        <meta charset="utf-8" />
+</head>
+
+<body>
+
+        <script>
+                var resultado = "";
+                do {
+                        var cadena = prompt("Introduce una cadena");
+                        if (resultado == "") {
+                                resultado = resultado + cadena;
+                        }
+                        else {
+                                resultado = resultado + "-" + cadena;
+                        }
+                } while (confirm("Desea seguir?"));
+                document.write(resultado);
+        </script>
+</body>
+
+</html>

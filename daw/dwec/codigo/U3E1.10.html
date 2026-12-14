@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U3E1.10</title>
+    <meta charset="utf-8" />
+    <style>
+        .cuadro {
+            border: 1px solid blue;
+            width: 20%;
+            padding: 20px;
+            margin: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="cuadro">
+        <script>
+
+            var res;
+            var i;
+            var cont = 1;
+            for (i = 0; i < 14; i++) {
+                num = Math.floor((Math.random() * 100) + 1);
+                if (num <= 50) {
+                    document.write("Resultado " + cont + ": 1<br>");
+                }
+                else if (num <= 90) {
+                    document.write("Resultado " + cont + ": X<br>");
+                }
+                else if (num > 90) {
+                    document.write("Resultado " + cont + ": 2<br>");
+                }
+                cont++;
+            }
+
+        </script>
+    </section>
+</body>
+
+</html>

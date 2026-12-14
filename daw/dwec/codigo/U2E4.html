@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<title>U2E4</title>
+	<meta charset="utf-8" />
+</head>
+
+<body>
+
+	<script>
+		do {
+			var nota = prompt("Introduce tu nota");
+
+			if (Number(nota) == nota) {
+
+				if (nota > 0 && nota <= 10) {
+					if (nota < 3) {
+						alert("Muy deficiente");
+					}
+					else if (nota < 5) {
+						alert("Insuficiete");
+					}
+					else if (nota < 6) {
+						alert("Suficiente");
+					}
+					else if (nota < 7) {
+						alert("Bien");
+					}
+					else if (nota < 9) {
+						alert("Notable"); 5
+					}
+					else if (nota >= 9) {
+						alert("Sobresaliente");
+					}
+				}
+
+				else {
+					alert("Nota erronea");
+				}
+			}
+
+			else {
+
+				if (nota != undefined) {	//No es Undefined cuando se pulsa aceptar.
+					alert("Introduce un numero valido");
+				}
+			}
+
+		} while (nota != undefined);	//Undefined es cuando se pulsa Cancelar.
+
+	</script>
+</body>
+
+</html>

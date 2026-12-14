@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U2EAvanzados1</title>
+    <meta charset="utf-8" />
+</head>
+
+<body>
+
+    <script>
+        var i;
+        var j;
+        var filas = Number(prompt("Introduce numero de filas"));
+        var colum = Number(prompt("Introduce numero de columnas"));
+        var res = filas * colum;
+        document.write("<table border=\"1\">");
+        for (i = 0; i < filas; i++) {
+            document.write("<tr>");
+
+            for (j = 0; j < colum; j++) {
+                document.write("<td>");
+                document.write(res);
+                res--;
+                document.write("</td>");
+            }
+            document.write("</tr>");
+        }
+        document.write("</table>");
+    </script>
+</body>
+
+</html>

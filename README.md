@@ -1,0 +1,43 @@
+# Ejercicios resueltos de DAW y DAM
+
+Ejercicios con solución de los ciclos superiores de **Desarrollo de Aplicaciones Web (DAW)** y **Desarrollo de Aplicaciones Multiplataforma (DAM)**: JavaScript, PHP, SQL, Java y entornos de desarrollo.
+
+La teoría completa de cada módulo está en [daw.easycode.es](https://daw.easycode.es/) y [dam.easycode.es](https://dam.easycode.es/). Si estás empezando desde cero, en [easycode.es](https://easycode.es/) hay retos y cursos interactivos que se hacen en el navegador.
+
+## DAW
+
+### Desarrollo Web en Entorno Cliente (DWEC)
+
+| Ejercicios | Versión web |
+| --- | --- |
+| [Tema 2: condicionales, bucles y entrada de datos](daw/dwec/ejerciciosdwecud2.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecud2.php) |
+| [Tema 3: fechas, números aleatorios y cadenas](daw/dwec/ejerciciosdwecud3.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecud3.php) |
+| [Arrays, objetos, cadenas y funciones](daw/dwec/ejerciciosdwecjs.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecjs.php) |
+
+El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/dwec/codigo`](daw/dwec/codigo).
+
+### Desarrollo Web en Entorno Servidor (DWES)
+
+| Ejercicios | Versión web |
+| --- | --- |
+| [Ejercicios resueltos de PHP](daw/dwes/ejerciciosdwesphp.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesphp.php) |
+| [Funciones predefinidas](daw/dwes/ejerciciosdwesfuncpredef.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesfuncpredef.php) |
+| [Clases, herencia y fechas](daw/dwes/ejerciciosdwesoopfechas.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesoopfechas.php) |
+
+Los scripts PHP, ordenados por tema (arrays, bucles, condicionales, fechas, formularios, funciones y cadenas), están en [`daw/dwes/codigo`](daw/dwes/codigo).
+
+## DAM
+
+| Módulo | Ejercicios | Versión web |
+| --- | --- | --- |
+| Programación | [Java con solución](dam/ejerciciosprogjava.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciosprogjava.php) |
+| Bases de datos | [SQL con solución](dam/ejerciciosbdsql.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciosbdsql.php) |
+| Entornos de desarrollo | [Pruebas, depuración, refactorización y casos de uso](dam/ejercicioseduso.md) | [dam.easycode.es](https://dam.easycode.es/ejercicioseduso.php) |
+
+## Más práctica
+
+- [Ejercicios de JavaScript resueltos](https://tutobasico.com/ejercicios-javascript-resueltos/) en Tutobásico
+- [Retos de JavaScript](https://easycode.es/retos.html) y [retos de SQL](https://easycode.es/retos-sql.html) con corrección automática en easycode
+- [Chuletas](https://easycode.es/chuleta-javascript.html) de JavaScript, Python, HTML y CSS, y SQL
+
+¿Has encontrado un error? Abre un *issue* en este repositorio.

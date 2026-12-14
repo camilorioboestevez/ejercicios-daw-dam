@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U3E1.3V3</title>
+    <meta charset="utf-8" />
+</head>
+
+<body>
+
+    <table cellspacing="10" cellpadding="10" border="3">
+        <tr bgcolor=dddddd>
+            <!--Fila Cabecera-->
+            <th>Lunes</th>
+            <th>Martes</th>
+            <th>Miercoles</th>
+            <th>Jueves</th>
+            <th>Viernes</th>
+            <th>Sabado</th>
+            <th>Domingo</th>
+        </tr>
+        <script>
+
+            var mes = prompt("Introduce Mes");
+            var ano = prompt("Introduce Año");
+            mes = mes.toUpperCase();
+            document.write("<h1>");
+            document.write(mes + " - " + ano); //toUpperCase() convierte en mayusculas.
+            document.write("</h1>");
+            var mesnum;
+            switch (mes) {  //Algoritmo para saber el num del mes.
+                case "ENERO":
+                    mesnum = 0;
+                    break;
+                case "FEBRERO":
+                    mesnum = 1;
+                    break;
+                case "MARZO":
+                    mesnum = 2;
+                    break;
+                case "ABRIL":
+                    mesnum = 3;
+                    break;
+                case "MAYO":
+                    mesnum = 4;
+                    break;
+                case "JUNIO":
+                    mesnum = 5;
+                    break;
+                case "JULIO":
+                    mesnum = 6;
+                    break;
+                case "AGOSTO":
+                    mesnum = 7;
+                    break;
+                case "SEPTIEMBRE":
+                    mesnum = 8;
+                    break;
+                case "OCTUBRE":
+                    mesnum = 9;
+                    break;
+                case "NOVIEMBRE":
+                    mesnum = 10;
+                    break;
+                case "DICIEMBRE":
+                    mesnum = 11;
+                    break;
+            }
+            var mesdias;
+            //Algoritmo para saber los días que tiene cada mes.
+            if ((mes == "ENERO") || (mes == "MARZO") || (mes == "MAYO") || (mes == "JULIO")) {
+                mesdias = 31;
+            }
+            else if ((mes == "AGOSTO") || (mes == "OCTUBRE") || (mes == "DICIEMBRE")) {
+                mesdias = 31;
+            }
+            else if ((mes == "ABRIL") || (mes == "JUNIO") || (mes == "SEPTIEMBRE") || (mes == "NOVIEMBRE")) {
+                mesdias = 30;
+            }
+            else if (mes == "FEBRERO") {
+                if ((ano % 4 == 0) && (ano % 100 != 0) || (ano % 400 == 0)) {
+                    mesdias = 29;
+                }
+                else {
+                    mesdias = 28;
+                }
+            }
+            var fecha = new Date(ano, mesnum);
+            var vardia = fecha.getDay();    //getDay() devuelve el dia de la semana.(0-6).
+            if (vardia == 0) {
+                vardia = 7;
+            }
+
+            var i;
+            var k = 1;
+            var j;
+            var x = 0;
+            var filas;
+
+            filas = 5;
+
+            for (i = 0; i < 6; i++) {
+                if (k <= mesdias) { //Si el mes no terminó.
+                    document.write("<tr>");
+                    j = 0;
+                    for (j = 1; j < 8; j++) {
+                        document.write("<td>");
+                        if (i == 0) {  //Si está en la fila 1.
+                            if (j < vardia) {   //Si j es mayor que el primer dia del mes.
+                                document.write("");
+                            } else {
+                                document.write(k);
+                                k++;
+                            }
+                        }
+                        else {
+                            if (k <= mesdias) { //Si el mes no terminó, escribe el dia.
+
+                                document.write(k);
+                                k++;    //suma un dia.
+                            }
+                        }
+                        document.write("</td>");
+                    }
+                    document.write("</tr>");
+                }
+            }
+            document.write("</table>");
+
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<title>U3E1.12</title>
+	<meta charset="utf-8" />
+	<style></style>
+</head>
+
+<body>
+
+	<script>
+
+		var cadena = prompt("Introduce una cadena de texto:");
+		var numchar = cadena.length;    //Devuelve la longitud del string.
+
+		var caracter;
+		var i;
+		for (i = 0; i < numchar; i++) {
+			caracter = cadena.charAt(i);    //recupera el caracter i del string.
+			if (i == numchar - 1) {
+				document.write(caracter);
+			}
+			else {
+				document.write(caracter + "-");
+			}
+		}
+
+	</script>
+</body>
+
+</html>

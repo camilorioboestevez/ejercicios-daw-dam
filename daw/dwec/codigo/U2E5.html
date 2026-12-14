@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<title>U2E5</title>
+	<meta charset="utf-8" />
+</head>
+
+<body>
+
+	<script>
+		do {
+			var numero = prompt("Introduce un numero del 1 al 10");
+			if (Number(numero) == numero) {	//Si es un número.
+				if (numero > 0 && numero <= 10) {
+					document.write("Tabla del " + numero);
+					document.write("<hr>");
+					var cont = 1;
+					var res = 0;
+					while (cont <= 10) {
+						res = numero * cont;
+						document.write(numero + " x " + cont + " = " + res + "<br>");
+						cont++;
+					}
+					document.write("<hr>");
+					for (cont = 10; cont > 0; cont--) {
+						res = numero * cont;
+						document.write(numero + " x " + cont + " = " + res + "<br>");
+					}
+				}
+				else {
+					document.write("numero erroneo");
+				}
+			}
+			//Si no es un número comprueba si se pulsó cancelar.
+			else {
+				if (numero != undefined) {	//Si no es undefined significa que no pulsó cancelar.
+					alert("Introduce un numero valido");
+				}
+			}
+			document.write("<hr>");
+		} while (numero != undefined);	//Cuando sea undefined significa que pulsó cancelar y sale del bucle.
+	</script>
+</body>
+
+</html>

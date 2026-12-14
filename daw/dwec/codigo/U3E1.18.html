@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U3E1.18</title>
+    <meta charset="utf-8" />
+    <style>
+    </style>
+</head>
+
+<body>
+
+    <script>
+
+        var numero = prompt("Introduce el número del DNI:");
+        var letras = "TRWAGMYFPDXBZJZSQVHLCKE";
+
+        var j;
+        var car;
+        var letra;
+        var indice = numero % 23;
+        for (j = 0; j < letras.length; j++) {
+            car = letras.charAt(j);    //recupera el caracter i del string.
+            if (j == indice) {
+                letra = car;
+            }
+        }
+        document.write("El DNI es: " + numero + "-" + letra);
+
+    </script>
+</body>
+
+</html>

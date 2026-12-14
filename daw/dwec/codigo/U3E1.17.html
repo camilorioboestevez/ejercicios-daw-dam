@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<title>U3E1.17</title>
+	<meta charset="utf-8" />
+	<style></style>
+</head>
+
+<body>
+
+	<script>
+
+		var cadena = prompt("Introduce un Texto para Comprobar si es un Palíndromo:");
+		var numchar = cadena.length;
+		cadena = cadena.toLowerCase();
+
+		var j;
+		var car;
+		var salida = "";
+
+		var cadena_espac = "";
+		var cadena_reves = "";
+
+		for (i = 0; i < numchar; i++) {
+			car = cadena.charAt(i);
+			if (car != " ") {
+				cadena_espac += car;
+				cadena_reves = car + cadena_reves;
+			}
+		}
+		if (cadena_espac == cadena_reves) {
+			document.write("El texto es un palíndromo");
+		}
+		else {
+			document.write("El texto No es un palíndromo");
+		}
+
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U3E2.7</title>
+    <meta charset="utf-8" />
+    <style>
+    </style>
+</head>
+
+<body>
+
+    <script>
+
+        var nombre = prompt("Nombre:");
+        var apellidos = prompt("Apellidos:");
+        var edad = prompt("Edad:");
+
+        if (edad >= 18) {
+
+            var ventana = window.open("", "", "width=300 height=300");
+            ventana.document.write("Bienvenido " + nombre + "<br>");
+            ventana.document.write("Nombre: " + nombre + "<br>Apellidos: " + apellidos + "<br>Edad: " + edad);
+
+        }
+
+    </script>
+</body>
+
+</html>

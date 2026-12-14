@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>U3E1.4</title>
+    <meta charset="utf-8" />
+    <style>
+    </style>
+</head>
+
+<body>
+
+    <script>
+
+//NOTA: El mes se pide en texto. Si se pidiese en número habría que restarle 1 antes de operar.
+
+        var ano = prompt("Año de nacimiento:");
+        var mes = prompt("Mes de nacimiento");
+        var dia = prompt("Día de nacimiento");
+        mes = mes.toUpperCase();    //Pone el texto en mayúsculas.
+        var mesnum;
+        switch (mes) {  //Algoritmo para saber el num del mes.
+            case "ENERO":
+                mesnum = 0;
+                break;
+            case "FEBRERO":
+                mesnum = 1;
+                break;
+            case "MARZO":
+                mesnum = 2;
+                break;
+            case "ABRIL":
+                mesnum = 3;
+                break;
+            case "MAYO":
+                mesnum = 4;
+                break;
+            case "JUNIO":
+                mesnum = 5;
+                break;
+            case "JULIO":
+                mesnum = 6;
+                break;
+            case "AGOSTO":
+                mesnum = 7;
+                break;
+            case "SEPTIEMBRE":
+                mesnum = 8;
+                break;
+            case "OCTUBRE":
+                mesnum = 9;
+                break;
+            case "NOVIEMBRE":
+                mesnum = 10;
+                break;
+            case "DICIEMBRE":
+                mesnum = 11;
+                break;
+        }
+
+        var fechahoy = new Date(); //Crea un objeto fecha con la fecha de hoy.
+        var miliseghoy = fechahoy.getTime();    //Calcula milisegundos hasta fechahoy.
+
+        var fecha = new Date(ano, mesnum, dia);   //Crea objeto fecha de la fecha introducida.
+        var miliseg = fecha.getTime();  //Calcula milisegundos hasta fecha.
+
+        var dif = miliseghoy - miliseg; //Calcula la diferencia en miliseg entre las dos fechas.
+
+        //Operación: milisegundos/1000, /60, /60, /24 resultado: días.
+        var totdias = dif / 1000;
+        totdias = totdias / 60;
+        totdias = totdias / 60;
+        totdias = totdias / 24;
+        totdias = Math.floor(totdias);   //floor() devuelve el num entero inferior.
+
+        document.write("Tienes " + totdias + " de vida.");
+
+    </script>
+</body>
+
+</html>
