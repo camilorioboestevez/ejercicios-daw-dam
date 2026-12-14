@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería adaptable con auto-fill</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 1rem; font-family: system-ui, sans-serif; }
+.galeria {
+  display: grid;
+  /* tantas columnas como quepan, de 200 px mínimo y repartiendo el sobrante */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.tarjeta { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1rem; }
+.tarjeta h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<p>Cambia el ancho de la ventana: el número de columnas se ajusta solo.</p>
+<div class="galeria">
+  <article class="tarjeta"><h2>HTML</h2><p>Estructura.</p></article>
+  <article class="tarjeta"><h2>CSS</h2><p>Presentación.</p></article>
+  <article class="tarjeta"><h2>JavaScript</h2><p>Comportamiento.</p></article>
+  <article class="tarjeta"><h2>Accesibilidad</h2><p>Para todos.</p></article>
+  <article class="tarjeta"><h2>Rendimiento</h2><p>Que cargue rápido.</p></article>
+</div>
+</body>
+</html>

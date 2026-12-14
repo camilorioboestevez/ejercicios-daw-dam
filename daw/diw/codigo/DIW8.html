@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulario accesible</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 1.5rem; font-family: system-ui, sans-serif; max-width: 32rem; }
+label { display: block; font-weight: 600; margin-top: 1rem; }
+input, textarea { width: 100%; padding: .5rem; border: 1px solid #64748b; border-radius: 6px; font: inherit; }
+/* El foco debe verse siempre: nunca outline: none sin alternativa */
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.obligatorio { color: #b91c1c; }
+.ayuda { font-size: .9rem; color: #475569; margin: .25rem 0 0; }
+button { margin-top: 1rem; padding: .6rem 1.2rem; border: 0; border-radius: 6px; background: #1d4ed8; color: #fff; font: inherit; }
+</style>
+</head>
+<body>
+<form>
+  <p>Los campos marcados con <span class="obligatorio">*</span> son obligatorios.</p>
+  <label for="nombre">Nombre <span class="obligatorio">* (obligatorio)</span></label>
+  <input id="nombre" name="nombre" autocomplete="name" required>
+
+  <label for="email">Correo electrónico <span class="obligatorio">* (obligatorio)</span></label>
+  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="ayuda-email">
+  <p id="ayuda-email" class="ayuda">Solo lo usaremos para responderte.</p>
+
+  <label for="mensaje">Mensaje</label>
+  <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+
+  <button type="submit">Enviar</button>
+</form>
+</body>
+</html>

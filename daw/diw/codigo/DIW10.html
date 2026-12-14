@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky y transiciones</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; }
+header { position: sticky; top: 0; background: #1e293b; color: #fff; padding: 1rem; z-index: 1; }
+main { padding: 1rem; }
+main p { height: 140px; background: #f1f5f9; margin: 0 0 1rem; padding: 1rem; border-radius: 6px; }
+.boton {
+  display: inline-block; padding: .6rem 1.2rem; border-radius: 6px;
+  background: #2563eb; color: #fff; text-decoration: none;
+  transition: background-color .25s ease, transform .25s ease;
+}
+.boton:hover, .boton:focus-visible { background: #1d4ed8; transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .boton { transition: none; }   /* sin animaciones para quien lo ha pedido en su sistema */
+}
+</style>
+</head>
+<body>
+<header>Cabecera fija <a class="boton" href="#">Entrar</a></header>
+<main>
+  <p>Desplázate hacia abajo: la cabecera se queda arriba.</p>
+  <p>Contenido de relleno.</p>
+  <p>Más contenido.</p>
+  <p>Y más contenido.</p>
+  <p>Fin.</p>
+</main>
+</body>
+</html>

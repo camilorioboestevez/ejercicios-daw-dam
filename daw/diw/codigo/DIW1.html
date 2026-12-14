@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Especificidad</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; }
+/* Especificidad (id, clases, etiquetas) */
+p              { color: gray;  }   /* (0,0,1) */
+.aviso         { color: orange; }  /* (0,1,0) */
+#principal, #otro { color: green; }   /* (1,0,0) → gana */
+/* Para ganar al id sin !important hace falta más especificidad: id + clase */
+#otro.urgente  { color: crimson; font-weight: bold; }   /* (1,1,0) */
+</style>
+</head>
+<body>
+<p id="principal" class="aviso">Este párrafo es verde: el id pesa más que la clase y la etiqueta.</p>
+<p id="otro" class="aviso urgente">Con la clase «urgente» añadida, gana la regla de id + clase.</p>
+<p class="aviso">Este solo tiene la clase: naranja.</p>
+<p>Y este solo es un párrafo: gris.</p>
+</body>
+</html>

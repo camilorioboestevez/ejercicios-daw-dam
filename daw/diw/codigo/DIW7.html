@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media queries</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 1rem; font-family: system-ui, sans-serif; }
+.bloque { display: grid; gap: 1rem; }        /* móvil primero: una columna */
+.bloque > div { padding: 1rem; background: #dbeafe; border-radius: 8px; }
+.aviso::after { content: "Pantalla estrecha: una columna"; }
+
+@media (min-width: 600px) {
+  .bloque { grid-template-columns: 2fr 1fr; }   /* a partir de 600 px, dos columnas */
+  .aviso::after { content: "Pantalla ancha: dos columnas"; }
+}
+</style>
+</head>
+<body>
+<p class="aviso"></p>
+<div class="bloque">
+  <div>Contenido principal</div>
+  <div>Columna lateral</div>
+</div>
+</body>
+</html>

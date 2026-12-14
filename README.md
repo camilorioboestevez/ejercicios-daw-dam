@@ -27,6 +27,14 @@ El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/d
 | [Clases, herencia y fechas](daw/dwes/ejerciciosdwesoopfechas.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesoopfechas.php) |
 
 
+### Diseño de Interfaces Web (DIW)
+
+| Ejercicios | Versión web |
+| --- | --- |
+| [CSS: Flexbox, Grid y responsive](daw/diw/ejerciciosdiw.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdiw.php) |
+
+Cada solución es una página HTML independiente en [`daw/diw/codigo`](daw/diw/codigo).
+
 ## DAM
 
 | Módulo | Ejercicios | Versión web |

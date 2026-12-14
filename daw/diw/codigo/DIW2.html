@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de cajas</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; }
+.caja { width: 300px; padding: 20px; border: 5px solid #2563eb; margin-bottom: 1rem; background: #eff6ff; }
+.contenido { box-sizing: content-box; }   /* ancho total = 300 + 2·20 + 2·5 = 350 px */
+.borde     { box-sizing: border-box; }    /* ancho total = 300 px; el contenido se reduce a 250 px */
+</style>
+</head>
+<body>
+<div class="caja contenido">content-box: mide 350 px de ancho en total.</div>
+<div class="caja borde">border-box: mide 300 px; el relleno y el borde van por dentro.</div>
+<p>Por eso muchas hojas de estilo empiezan con <code>*, *::before, *::after { box-sizing: border-box; }</code>.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centrar con Flexbox y Grid</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 1rem; display: grid; gap: 1rem; }
+.zona { height: 300px; background: #f1f5f9; border: 2px dashed #94a3b8; }
+.tarjeta { padding: 1rem 1.5rem; background: #2563eb; color: #fff; border-radius: 8px; }
+.con-flex { display: flex; justify-content: center; align-items: center; }
+.con-grid { display: grid; place-items: center; }   /* place-items = align-items + justify-items */
+</style>
+</head>
+<body>
+<div class="zona con-flex"><div class="tarjeta">Centrada con Flexbox</div></div>
+<div class="zona con-grid"><div class="tarjeta">Centrada con Grid</div></div>
+</body>
+</html>
