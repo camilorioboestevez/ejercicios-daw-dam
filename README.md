@@ -41,6 +41,12 @@ Cada solución es una página HTML independiente en [`daw/diw/codigo`](daw/diw/c
 | --- | --- |
 | [Nginx, HTTPS, DNS y despliegue](daw/despliegue/ejerciciosdespliegue.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdespliegue.php) |
 
+### Empresa e Iniciativa Emprendedora (EIE)
+
+| Ejercicios | Versión web |
+| --- | --- |
+| [Punto muerto, préstamos, tesorería y VAN](daw/eie/ejercicioseie.md) | [daw.easycode.es](https://daw.easycode.es/ejercicioseie.php) |
+
 ## DAM
 
 | Módulo | Ejercicios | Versión web |
