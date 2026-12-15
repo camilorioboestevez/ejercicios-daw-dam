@@ -25,6 +25,7 @@ El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/d
 | [Ejercicios resueltos de PHP](daw/dwes/ejerciciosdwesphp.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesphp.php) |
 | [Funciones predefinidas de PHP](daw/dwes/ejerciciosdwesfuncpredef.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesfuncpredef.php) |
 | [Clases, herencia y fechas](daw/dwes/ejerciciosdwesoopfechas.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesoopfechas.php) |
+| [Node.js y Express](daw/dwes/ejerciciosdwesnode.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwesnode.php) |
 
 
 ### Diseño de Interfaces Web (DIW)
