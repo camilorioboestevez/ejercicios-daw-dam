@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini escritorio web</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; overflow: hidden; font-family: system-ui, sans-serif;
+         background: linear-gradient(135deg, #1e3a5f, #3b6ea5); }
+  .iconos { display: flex; flex-direction: column; gap: 12px; padding: 16px; width: 110px; }
+  .icono { background: none; border: 0; color: #fff; cursor: pointer; padding: 6px; border-radius: 6px;
+           display: flex; flex-direction: column; align-items: center; gap: 4px; font: inherit; font-size: 13px; }
+  .icono span { font-size: 32px; }
+  .icono:hover, .icono:focus-visible { background: rgba(255,255,255,.18); outline: none; }
+  .ventana { position: absolute; width: 300px; min-height: 160px; background: #fff; border-radius: 8px;
+             box-shadow: 0 8px 24px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+  .ventana.activa { box-shadow: 0 10px 30px rgba(0,0,0,.55); outline: 2px solid #f5c518; }
+  .barra { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 12px;
+           background: #2b2b2b; color: #fff; border-radius: 8px 8px 0 0; cursor: move; user-select: none;
+           touch-action: none; }
+  .barra button { background: #e5484d; color: #fff; border: 0; border-radius: 4px; width: 24px; height: 24px; cursor: pointer; }
+  .contenido { padding: 12px; flex: 1; }
+  .contenido textarea { width: 100%; height: 110px; font: inherit; }
+  .contenido input { width: 70px; }
+  .barra-tareas { position: fixed; left: 0; right: 0; bottom: 0; height: 40px; background: rgba(0,0,0,.7);
+                  display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #fff; }
+  .barra-tareas button { background: #444; color: #fff; border: 0; border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+  .barra-tareas button.activa { background: #f5c518; color: #000; }
+  .reloj { margin-left: auto; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="iconos">
+  <button class="icono" data-app="notas"><span>📝</span>Notas</button>
+  <button class="icono" data-app="calculadora"><span>🧮</span>Calculadora</button>
+  <button class="icono" data-app="acerca"><span>ℹ️</span>Acerca de</button>
+</div>
+<div class="barra-tareas"><div class="tareas"></div><span class="reloj"></span></div>
+
+<script>
+// 1. Las aplicaciones: título y una función que crea su contenido
+const apps = {
+  notas: {
+    titulo: 'Notas',
+    crear() {
+      const area = document.createElement('textarea');
+      area.value = localStorage.getItem('notas') ?? '';
+      area.addEventListener('input', () => localStorage.setItem('notas', area.value));
+      return area;
+    },
+  },
+  calculadora: {
+    titulo: 'Calculadora',
+    crear() {
+      const caja = document.createElement('div');
+      caja.innerHTML = '<input type="number" value="0" aria-label="a"> + <input type="number" value="0" aria-label="b"> = <output>0</output>';
+      const [a, b] = caja.querySelectorAll('input');
+      const res = caja.querySelector('output');
+      caja.addEventListener('input', () => { res.textContent = Number(a.value) + Number(b.value); });
+      return caja;
+    },
+  },
+  acerca: {
+    titulo: 'Acerca de',
+    crear() {
+      const p = document.createElement('p');
+      p.textContent = 'Mini escritorio hecho con HTML, CSS y JavaScript, sin librerías.';
+      return p;
+    },
+  },
+};
+
+const abiertas = new Map();      // nombre de la app -> { ventana, boton }
+let zSuperior = 10;
+let desplazamiento = 0;
+
+// 2. Traer una ventana al frente
+function activar(nombre) {
+  for (const [n, { ventana, boton }] of abiertas) {
+    ventana.classList.toggle('activa', n === nombre);
+    boton.classList.toggle('activa', n === nombre);
+  }
+  const v = abiertas.get(nombre);
+  if (v) v.ventana.style.zIndex = ++zSuperior;
+}
+
+// 3. Abrir (o reactivar si ya está abierta)
+function abrir(nombre) {
+  if (abiertas.has(nombre)) return activar(nombre);
+  const app = apps[nombre];
+
+  const ventana = document.createElement('section');
+  ventana.className = 'ventana';
+  ventana.innerHTML = `<div class="barra"><span></span><button aria-label="Cerrar">✕</button></div><div class="contenido"></div>`;
+  ventana.querySelector('.barra span').textContent = app.titulo;
+  ventana.querySelector('.contenido').append(app.crear());
+  ventana.style.left = `${150 + desplazamiento}px`;
+  ventana.style.top = `${40 + desplazamiento}px`;
+  desplazamiento = (desplazamiento + 30) % 150;   // cada ventana nueva, un poco más abajo
+  document.body.append(ventana);
+
+  const boton = document.createElement('button');
+  boton.textContent = app.titulo;
+  boton.addEventListener('click', () => activar(nombre));
+  document.querySelector('.tareas').append(boton);
+
+  abiertas.set(nombre, { ventana, boton });
+  ventana.addEventListener('pointerdown', () => activar(nombre));
+  ventana.querySelector('.barra button').addEventListener('click', () => cerrar(nombre));
+  hacerArrastrable(ventana);
+  activar(nombre);
+}
+
+function cerrar(nombre) {
+  const { ventana, boton } = abiertas.get(nombre);
+  ventana.remove();
+  boton.remove();
+  abiertas.delete(nombre);
+}
+
+// 4. Arrastrar por la barra de título con eventos de puntero (ratón y pantalla táctil)
+function hacerArrastrable(ventana) {
+  const barra = ventana.querySelector('.barra');
+  barra.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;        // el botón de cerrar no arrastra
+    const difX = e.clientX - ventana.offsetLeft;
+    const difY = e.clientY - ventana.offsetTop;
+    barra.setPointerCapture(e.pointerId);
+
+    function mover(ev) {
+      const maxX = innerWidth - ventana.offsetWidth;
+      const maxY = innerHeight - 40 - barra.offsetHeight;   // que no se esconda tras la barra de tareas
+      ventana.style.left = `${Math.min(Math.max(ev.clientX - difX, 0), maxX)}px`;
+      ventana.style.top = `${Math.min(Math.max(ev.clientY - difY, 0), maxY)}px`;
+    }
+    function soltar() {
+      barra.removeEventListener('pointermove', mover);
+      barra.removeEventListener('pointerup', soltar);
+    }
+    barra.addEventListener('pointermove', mover);
+    barra.addEventListener('pointerup', soltar);
+  });
+}
+
+// 5. Iconos con doble clic (y Enter con el teclado) y reloj de la barra de tareas
+document.querySelectorAll('.icono').forEach((icono) => {
+  icono.addEventListener('dblclick', () => abrir(icono.dataset.app));
+  icono.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrir(icono.dataset.app); });
+});
+
+function actualizarReloj() {
+  document.querySelector('.reloj').textContent =
+    new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+}
+actualizarReloj();
+setInterval(actualizarReloj, 1000);
+</script>
+</body>
+</html>

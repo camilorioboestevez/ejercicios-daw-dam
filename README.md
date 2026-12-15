@@ -17,6 +17,7 @@ La teoría completa de cada módulo está en [daw.easycode.es](https://daw.easyc
 | [Arrays, objetos, cadenas y funciones](daw/dwec/ejerciciosdwecjs.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecjs.php) |
 
 El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/dwec/codigo`](daw/dwec/codigo).
+| [Escritorio web con ventanas](daw/dwec/ejerciciosdwecescritorio.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecescritorio.php) |
 
 ### Desarrollo Web en Entorno Servidor (DWES)
 
