@@ -166,17 +166,17 @@ La indemnización de fin de contrato se calcula sobre el salario diario anual (s
 
 Con el método general de evaluación del INSST, que combina la probabilidad (baja, media, alta) con la gravedad de las consecuencias (ligeramente dañino, dañino, extremadamente dañino), estima el nivel de estos riesgos de una oficina de desarrollo y propón medidas, empezando por los más graves.
 
-|       | Ligeramente dañino |     Dañino | Extremadamente dañino |
-|-------|-------------------:|-----------:|----------------------:|
-| Baja  |            Trivial |  Tolerable |              Moderado |
-| Media |          Tolerable |   Moderado |            Importante |
-| Alta  |           Moderado | Importante |           Intolerable |
+|       | Ligeramente dañino | Dañino     | Extremadamente dañino |
+|-------|--------------------|------------|-----------------------|
+| Baja  | Trivial            | Tolerable  | Moderado              |
+| Media | Tolerable          | Moderado   | Importante            |
+| Alta  | Moderado           | Importante | Intolerable           |
 
-| Riesgo                                         | Probabilidad |         Consecuencias |          Nivel |                                                                                       Medidas |
-|------------------------------------------------|-------------:|----------------------:|---------------:|----------------------------------------------------------------------------------------------:|
-| Dolor de espalda por silla sin regulación      |         Alta |                Dañino | **Importante** |                               Silla regulable, reposapiés si hace falta, formación en postura |
-| Fatiga visual por 8 h ante la pantalla         |         Alta |    Ligeramente dañino |   **Moderado** | Pausas o cambios de tarea, pantalla a la distancia y altura correctas, revisión oftalmológica |
-| Caída al tropezar con cables en el suelo       |        Media |                Dañino |   **Moderado** |                                                    Canaletas o pasacables, orden en el puesto |
-| Contacto eléctrico en un armario de servidores |         Baja | Extremadamente dañino |   **Moderado** |       Solo personal formado, procedimiento de trabajo sin tensión, revisión de la instalación |
+| Riesgo                                         | Probabilidad | Consecuencias         | Nivel          | Medidas                                                                                       |
+|------------------------------------------------|--------------|-----------------------|----------------|-----------------------------------------------------------------------------------------------|
+| Dolor de espalda por silla sin regulación      | Alta         | Dañino                | **Importante** | Silla regulable, reposapiés si hace falta, formación en postura                               |
+| Fatiga visual por 8 h ante la pantalla         | Alta         | Ligeramente dañino    | **Moderado**   | Pausas o cambios de tarea, pantalla a la distancia y altura correctas, revisión oftalmológica |
+| Caída al tropezar con cables en el suelo       | Media        | Dañino                | **Moderado**   | Canaletas o pasacables, orden en el puesto                                                    |
+| Contacto eléctrico en un armario de servidores | Baja         | Extremadamente dañino | **Moderado**   | Solo personal formado, procedimiento de trabajo sin tensión, revisión de la instalación       |
 
 Los niveles importantes exigen actuar enseguida y no empezar o seguir el trabajo hasta reducir el riesgo; los moderados, planificar medidas con plazo. Las medidas colectivas (una buena silla, canaletas) van antes que las individuales, y la evaluación se repite cuando cambia el puesto.
