@@ -41,6 +41,7 @@ Cada solución es una página HTML independiente en [`daw/diw/codigo`](daw/diw/c
 | --- | --- | --- |
 | Programación | [Java con solución](dam/ejerciciosprogjava.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciosprogjava.php) |
 | Sistemas informáticos | [Binario, subredes y Linux](dam/ejerciciossi.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciossi.php) |
+| Acceso a datos | [Ficheros, XML y JDBC en Java](dam/acd/ejerciciosacd.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciosacd.php) |
 | Programación de servicios y procesos | [Hilos, sockets y criptografía en Java](dam/psp/ejerciciospsp.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciospsp.php) |
 | Lenguajes de marcas | [XML, DTD, XSD, XPath y XSLT](dam/ejercicioslmxml.md) (archivos en [`dam/lm`](dam/lm)) | [dam.easycode.es](https://dam.easycode.es/ejercicioslmxml.php) |
 | Bases de datos | [SQL con solución](dam/ejerciciosbdsql.md) | [dam.easycode.es](https://dam.easycode.es/ejerciciosbdsql.php) |
