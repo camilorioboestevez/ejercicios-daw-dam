@@ -47,6 +47,12 @@ Cada solución es una página HTML independiente en [`daw/diw/codigo`](daw/diw/c
 | --- | --- |
 | [Punto muerto, préstamos, tesorería y VAN](daw/eie/ejercicioseie.md) | [daw.easycode.es](https://daw.easycode.es/ejercicioseie.php) |
 
+### Formación y Orientación Laboral (FOL)
+
+| Ejercicios | Versión web |
+| --- | --- |
+| [Nómina, despido, finiquito y paro (2026)](daw/fol/ejerciciosfol.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosfol.php) |
+
 ## DAM
 
 | Módulo | Ejercicios | Versión web |
