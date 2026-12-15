@@ -35,6 +35,12 @@ El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/d
 
 Cada solución es una página HTML independiente en [`daw/diw/codigo`](daw/diw/codigo).
 
+### Despliegue de Aplicaciones Web
+
+| Ejercicios | Versión web |
+| --- | --- |
+| [Nginx, HTTPS, DNS y despliegue](daw/despliegue/ejerciciosdespliegue.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdespliegue.php) |
+
 ## DAM
 
 | Módulo | Ejercicios | Versión web |
