@@ -16,8 +16,22 @@ La teoría completa de cada módulo está en [daw.easycode.es](https://daw.easyc
 | [Tema 6: el DOM](daw/dwec/ejerciciosdwecud6.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecud6.php) |
 | [Arrays, objetos, cadenas y funciones](daw/dwec/ejerciciosdwecjs.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecjs.php) |
 
-El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/dwec/codigo`](daw/dwec/codigo).
 | [Escritorio web con ventanas](daw/dwec/ejerciciosdwecescritorio.md) | [daw.easycode.es](https://daw.easycode.es/ejerciciosdwecescritorio.php) |
+
+El código de cada ejercicio, listo para abrir en el navegador, está en [`daw/dwec/codigo`](daw/dwec/codigo).
+
+#### Juegos en JavaScript para practicar
+
+Juegos completos hechos con HTML, CSS y JavaScript sin librerías. Cada página explica cómo está programado (bucle de juego, canvas, eventos de teclado y táctiles, localStorage):
+
+| Juego | Qué se practica |
+| --- | --- |
+| [Bloques](https://easycode.es/bloques.html) | Matrices, rotación de piezas, `requestAnimationFrame` |
+| [La serpiente](https://easycode.es/serpiente.html) | Canvas, colas, colisiones, tablero adaptable al móvil |
+| [Sudoku](https://easycode.es/sudoku.html) | Backtracking, generador con solución única, semilla diaria |
+| [Sopa de letras](https://easycode.es/sopa-de-letras.html) | Colocar palabras en una cuadrícula, selección con el ratón |
+| [Crucigrama](https://easycode.es/crucigrama.html) | Cruzar palabras y puntuar la mejor disposición |
+| [Pizarra](https://easycode.es/pizarra.html) | Eventos de puntero, dibujo en canvas, guardar como imagen |
 
 ### Desarrollo Web en Entorno Servidor (DWES)
 
